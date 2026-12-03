@@ -3,801 +3,1069 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Production Tool Storage</title>
-<meta name="description" content="Print production tools, shelved like paper stock.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='10' width='26' height='14' fill='%23b98b5a'/%3E%3Crect x='9' y='13' width='14' height='8' fill='%23fff'/%3E%3C/svg%3E">
+<title>Production Tools — Dashboard</title>
+<meta name="description" content="Browser-based print production tools and desktop utilities for Windows and Mac.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318181b'/%3E%3Ccircle cx='10' cy='11' r='3.5' fill='%2300a0e9'/%3E%3Ccircle cx='22' cy='11' r='3.5' fill='%23e4007c'/%3E%3Ccircle cx='10' cy='21' r='3.5' fill='%23ffd400'/%3E%3Ccircle cx='22' cy='21' r='3.5' fill='%23f4f4f5'/%3E%3C/svg%3E">
 <style>
   :root {
-    --wall: #e7e3da;
-    --wall-line: rgba(0,0,0,.035);
-    --ink: #1c1c20;
-    --muted: #66645e;
-    --sign: #23262c; --sign-ink: #f3f1ea;
-    --upright: #2f5d9a; --upright-dark: #22477a;
-    --beam: #e2662b; --beam-dark: #b84d1a; --beam-top: #f08a52;
-    --deck: #b7bac0; --deck-line: rgba(0,0,0,.14);
-    --floor: #cdc8bd; --floor-edge: #b3ad9f; --plate: #f4f2ec; --rocker: linear-gradient(#fff 0 45%, #d9d6cd 55%);
-    --label: #fbfaf6; --label-ink: #1d1d1f; --label-muted: #77746c; --label-line: #d9d5ca;
-    --shadow: rgba(40,30,10,.28);
-    --c: #00a0e9; --m: #e4007c; --y: #ffd400;
-    --accent: var(--m);
-    --field: #fbfaf6; --field-line: #cfcabd;
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --surface-2: #f0eee9;
+    --border: #e3e0d8;
+    --border-strong: #cdc9be;
+    --ink: #18181b;
+    --muted: #615f59;
+    --subtle: #8b8880;
+    --btn-bg: #18181b;
+    --btn-ink: #ffffff;
+    --btn-hover: #2f2f35;
+    --accent: #e4007c;
+    --accent-soft: rgba(228, 0, 124, .09);
+    --wip-bg: #fef3c7;
+    --wip-ink: #92400e;
+    --wip-border: #fde68a;
+    --c: #00a0e9;
+    --m: #e4007c;
+    --y: #eab308;
+    --k: #18181b;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .04);
+    --shadow-md: 0 6px 20px -6px rgba(0, 0, 0, .10);
+    --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, .28);
+    --radius: 10px;
+    --radius-sm: 6px;
+    --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   }
+
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --wall: #17171b; --wall-line: rgba(255,255,255,.025);
-      --ink: #ecebe6; --muted: #9b9890;
-      --sign: #2b2e35; --sign-ink: #ecebe6;
-      --upright: #2a4b78; --upright-dark: #1d3657;
-      --beam: #b9531f; --beam-dark: #8a3c15; --beam-top: #cf6a35;
-      --deck: #3d4047; --deck-line: rgba(0,0,0,.35);
-    --floor: #222226; --floor-edge: #2f2f35; --plate: #b9b6ae; --rocker: linear-gradient(#a9a69e 0 45%, #d2cfc6 55%);
-      --floor: #222226; --floor-edge: #2f2f35; --plate: #b9b6ae; --rocker: linear-gradient(#a9a69e 0 45%, #d2cfc6 55%);
-      --label: #e8e5dc; --label-line: #c9c4b7;
-      --shadow: rgba(0,0,0,.55);
-      --field: #222227; --field-line: #3a3a41;
+      --bg: #111114;
+      --surface: #18181d;
+      --surface-2: #222229;
+      --border: #2a2a33;
+      --border-strong: #3c3c48;
+      --ink: #f2f1ed;
+      --muted: #a19f99;
+      --subtle: #76746e;
+      --btn-bg: #f2f1ed;
+      --btn-ink: #111114;
+      --btn-hover: #ffffff;
+      --accent: #f43f97;
+      --accent-soft: rgba(244, 63, 151, .14);
+      --wip-bg: rgba(245, 158, 11, .14);
+      --wip-ink: #fbbf24;
+      --wip-border: rgba(245, 158, 11, .28);
+      --k: #f2f1ed;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .25);
+      --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, .45);
+      --shadow-lg: 0 28px 70px -16px rgba(0, 0, 0, .75);
     }
   }
+
   :root[data-theme="dark"] {
-    --wall: #17171b; --wall-line: rgba(255,255,255,.025);
-    --ink: #ecebe6; --muted: #9b9890;
-    --sign: #2b2e35; --sign-ink: #ecebe6;
-    --upright: #2a4b78; --upright-dark: #1d3657;
-    --beam: #b9531f; --beam-dark: #8a3c15; --beam-top: #cf6a35;
-    --deck: #3d4047; --deck-line: rgba(0,0,0,.35);
-    --floor: #222226; --floor-edge: #2f2f35; --plate: #b9b6ae; --rocker: linear-gradient(#a9a69e 0 45%, #d2cfc6 55%);
-    --label: #e8e5dc; --label-line: #c9c4b7;
-    --shadow: rgba(0,0,0,.55);
-    --field: #222227; --field-line: #3a3a41;
+    --bg: #111114;
+    --surface: #18181d;
+    --surface-2: #222229;
+    --border: #2a2a33;
+    --border-strong: #3c3c48;
+    --ink: #f2f1ed;
+    --muted: #a19f99;
+    --subtle: #76746e;
+    --btn-bg: #f2f1ed;
+    --btn-ink: #111114;
+    --btn-hover: #ffffff;
+    --accent: #f43f97;
+    --accent-soft: rgba(244, 63, 151, .14);
+    --wip-bg: rgba(245, 158, 11, .14);
+    --wip-ink: #fbbf24;
+    --wip-border: rgba(245, 158, 11, .28);
+    --k: #f2f1ed;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .25);
+    --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, .45);
+    --shadow-lg: 0 28px 70px -16px rgba(0, 0, 0, .75);
   }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
+    background: var(--bg);
     color: var(--ink);
-    background: var(--wall);
-    background-image: repeating-linear-gradient(90deg, var(--wall-line) 0 1px, transparent 1px 120px);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 15px/1.55 var(--sans);
     -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  .wrap { max-width: 1440px; margin: 0 auto; padding: 24px 16px 70px 48px; }
-
-  /* Everything with text sits on something: the sign and noticeboard on the
-     wall, the lookup screen on the PC, labels on packets and beams.
-     Rough scale: ~380px to the metre, so the desk and monitor match the rack. */
-  .room { display: grid; grid-template-columns: 270px minmax(0, 1fr) 250px; gap: 40px; align-items: end; }
-  .bay { min-width: 0; }
-
-  /* Wall sign above the rack */
-  .sign {
-    --screw: radial-gradient(circle, #9a9ca3 0 2.5px, #5b5d63 3px, transparent 3.5px);
-    position: relative; width: fit-content; max-width: 100%; margin: 0 auto 52px;
-    background: var(--sign); color: var(--sign-ink); text-align: center;
-    padding: 18px 40px 20px; border-radius: 4px;
-    box-shadow: 0 12px 20px -12px var(--shadow), inset 0 0 0 3px rgba(255,255,255,.05);
-  }
-  .sign::before { content: ""; position: absolute; inset: 6px; pointer-events: none;
-    background: var(--screw) 0 0 / 10px 10px no-repeat, var(--screw) 100% 0 / 10px 10px no-repeat,
-                var(--screw) 0 100% / 10px 10px no-repeat, var(--screw) 100% 100% / 10px 10px no-repeat; }
-  .cmyk { display: flex; justify-content: center; gap: 4px; margin-bottom: 10px; }
-  .cmyk span { width: 12px; height: 12px; border-radius: 50%; }
-  h1 { margin: 0; font: 800 clamp(20px, 3.6vw, 34px)/1.1 ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
-
-  /* Workstation column, on the near (left) side of the rack: noticeboard and light switch on the wall, desk on the floor */
-  .station { order: -1; display: flex; flex-direction: column; justify-content: flex-end; gap: 56px; margin-bottom: -10px; }
-  .wall-bits { display: flex; align-items: flex-start; gap: 16px; }
-  .board {
-    flex: 1; min-width: 0; padding: 12px; border-radius: 3px;
-    background: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1.5px) 0 0 / 5px 5px, #b88a58;
-    box-shadow: inset 0 0 0 6px #8a6440, 0 10px 16px -10px var(--shadow);
-  }
-  .sheet {
-    position: relative; background: #fbfaf6; color: #1d1d1f; padding: 14px 12px 10px;
-    font-size: 11.5px; line-height: 1.45; box-shadow: 0 2px 3px rgba(0,0,0,.25);
-  }
-  .sheet + .sheet { margin-top: 10px; transform: rotate(-1.2deg); }
-  .sheet::before { /* pin */
-    content: ""; position: absolute; top: 4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #ff6aa8, var(--m) 60%); box-shadow: 0 1px 1px rgba(0,0,0,.4);
-  }
-  .sheet h2 { margin: 0 0 6px; font: 800 11px/1.2 ui-monospace, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
-  .sheet p { margin: 0 0 6px; }
-  .sheet.small { font-size: 10.5px; color: #55534d; }
-  .sheet.small a { color: #1d1d1f; }
-
-  /* Light switch = theme toggle */
-  .switch {
-    position: relative; flex: none; width: 34px; height: 54px; cursor: pointer;
-    background: var(--plate); border: 0; border-radius: 5px;
-    box-shadow: 0 4px 8px -3px var(--shadow), inset 0 0 0 1px rgba(0,0,0,.08);
-  }
-  .switch::before { content: ""; position: absolute; left: 10px; top: 14px; width: 14px; height: 26px; border-radius: 3px;
-    background: var(--rocker); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18), 0 1px 2px rgba(0,0,0,.2); }
-  .switch::after { content: ""; position: absolute; left: 15px; width: 4px; height: 4px; top: 5px; border-radius: 50%;
-    background: #a8a59c; box-shadow: 0 40px 0 #a8a59c; }
-  .switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-  /* Desk: 0.75 m high, ~0.45 m deep in the same 3D space as the rack */
-  .desk { --dd: 170px; position: relative; height: 410px; }
-  .desk-top {
-    position: absolute; left: 0; right: 0; bottom: 270px; height: 14px;
-    background: linear-gradient(#d9d4c9, #bdb7aa); box-shadow: 0 6px 8px -5px var(--shadow);
-  }
-  .desk-top::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--dd);
-    transform-origin: bottom; transform: rotateX(90deg); background: var(--tx-desk, none) #e9e5dc; }
-  .desk-top::after { content: ""; position: absolute; left: 100%; top: 0; bottom: 0; width: var(--dd);
-    transform-origin: left; transform: rotateY(90deg); background: #a9a396; }
-  .leg { position: absolute; bottom: 0; width: 10px; height: 270px; background: linear-gradient(90deg, #6d7079, #a9acb3 40%, #5d6068); }
-  .leg.fl, .leg.rl { left: 6px; } .leg.fr, .leg.rr { right: 6px; }
-  .leg.rl, .leg.rr { transform: translateZ(calc(10px - var(--dd))); filter: brightness(.65); }
-  .tower { /* PC under the desk, turned so its glass side panel faces the room */
-    position: absolute; right: 44px; bottom: 0; width: 56px; height: 150px; transform: translateZ(-40px) rotateY(30deg);
-    background:
-      linear-gradient(#45474e, #45474e) 8px 34px / 40px 3px no-repeat,
-      linear-gradient(#45474e, #45474e) 8px 42px / 40px 3px no-repeat,
-      repeating-linear-gradient(0deg, #17181b 0 2px, transparent 2px 5px) 10px 92px / 36px 46px no-repeat,
-      linear-gradient(90deg, #2a2c31, #383a40);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
-  }
-  .tower::before { content: ""; position: absolute; left: 100%; top: 0; bottom: 0; width: 120px;
-    transform-origin: left; transform: rotateY(90deg); background: #1b1c20; }
-  .tower i:not(.l) { height: 120px; background: #3a3c42; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); } /* top */
-  .tower .l { width: 120px; /* side panel: tinted window onto a lit motherboard, vent below */
-    background:
-      linear-gradient(90deg, transparent 0 30%, rgba(90,209,111,.5) 30% 34%, transparent 34%) 14px 22px / 92px 84px no-repeat,
-      radial-gradient(circle at 40% 55%, rgba(90,209,111,.4), transparent 65%) 14px 22px / 92px 84px no-repeat,
-      linear-gradient(#0f1013, #0f1013) 14px 22px / 92px 84px no-repeat,
-      repeating-linear-gradient(90deg, #1a1b1f 0 2px, transparent 2px 5px) 14px 118px / 92px 20px no-repeat,
-      #30323a;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
-  .desk-top .l { width: var(--dd); background: #a9a396; }
-  .tower::after { content: ""; position: absolute; left: 22px; top: 14px; width: 12px; height: 12px; border-radius: 50%;
-    border: 2px solid #4b4e55; box-shadow: 0 0 0 1px #111, inset 0 0 3px #5ad16f; }
-  .keyboard { position: absolute; left: 34px; bottom: 284px; width: 130px; height: 44px;
-    transform-origin: bottom; transform: translateZ(-30px) rotateX(90deg); background: #2b2d33; border-radius: 3px; }
-  /* Monitor on the desk: ~0.55 m wide */
-  .monitor { position: absolute; z-index: 2; left: 34px; bottom: 284px; transform: translateZ(-100px) rotateY(32deg); /* angled toward the room */ width: 214px; display: flex; flex-direction: column; align-items: center; }
-  .bezel { position: relative; width: 100%; background: #2b2d33; border-radius: 6px; padding: 7px 7px 14px;
-    box-shadow: 0 10px 14px -10px var(--shadow), inset 0 0 0 1px rgba(255,255,255,.06); }
-  .bezel::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #5ad16f; box-shadow: 0 0 4px #5ad16f; }
-  .neck { position: relative; width: 16px; height: 22px; background: linear-gradient(90deg, #4f5259, #8c8f97 40%, #4f5259); transform: translateZ(-48px); }
-  .foot { width: 90px; height: 80px; margin-top: -74px; border-radius: 8px; background: #3a3c42; transform-origin: bottom; transform: translateZ(-6px) rotateX(90deg); }
-  /* Monitor body: a 26px-deep panel with a rear housing; the stand's neck rises from the base plate behind it */
-  .monitor, .bezel, .neck, .mon-shell, .mon-shell i { transform-style: preserve-3d; }
-  .mon-shell { position: absolute; inset: 0; pointer-events: none; }
-  /* Boxes on the near side can show either side face (turn vs perspective), so they get both: ::after right, .l left */
-  .mon-shell .h { position: absolute; left: 20%; right: 20%; top: 14%; bottom: 18%; transform: translateZ(-34px); }
-  .mon-shell::before, .mon-shell::after, .mon-shell .h::before, .mon-shell .h::after, .neck::after, .tower i, .l { content: ""; position: absolute; }
-  .mon-shell::before, .mon-shell .h::before, .tower i:not(.l) { left: 0; right: 0; bottom: 100%; transform-origin: bottom; transform: rotateX(90deg); }
-  .mon-shell::after, .mon-shell .h::after, .neck::after { left: 100%; top: 0; bottom: 0; transform-origin: left; transform: rotateY(90deg); }
-  .l { right: 100%; top: 0; bottom: 0; transform-origin: right; transform: rotateY(-90deg); }
-  .mon-shell::before { height: 34px; background: #3a3c42; }
-  .mon-shell::after, .mon-shell > .l { width: 34px; background: #1f2126; }
-  .mon-shell .h::before { height: 26px; background: #34363c; }
-  .mon-shell .h::after, .mon-shell .h .l { width: 26px; background: #1b1c20; }
-  .neck::after { width: 12px; background: #3a3c42; }
-  .screen {
-    background: #0d1511; color: #8fe3a1; border-radius: 2px; padding: 8px 9px 7px;
-    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
-    font: 11px/1.45 ui-monospace, "Cascadia Code", Consolas, monospace;
-  }
-  .scr-title { font-weight: 700; letter-spacing: .12em; border-bottom: 1px dashed rgba(143,227,161,.35); padding-bottom: 4px; margin-bottom: 7px; }
-  .blink { animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .scr-search { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
-  .scr-search input {
-    flex: 1; min-width: 0; font: inherit; color: #d9ffe0; background: rgba(143,227,161,.08);
-    border: 1px solid rgba(143,227,161,.35); border-radius: 2px; padding: 3px 5px;
-  }
-  .scr-search input::placeholder { color: rgba(143,227,161,.5); }
-  .scr-search input:focus { outline: 1px solid #8fe3a1; }
-  .scr-count { margin: 0; color: #d9ffe0; min-height: 2.9em; }
-
-  /* ---- 3/4 view -------------------------------------------------------------
-     The room is real CSS 3D, turned a little to the right and seen from just
-     above, so posts, packets and the desk show their tops and sides in
-     perspective. Depths use the same ~380px/m: rack ~0.6 m, packet ~0.4 m.
-     Every surface wears a small dithered texture (painted by the script) at
-     2-3 px per texel. Phones drop the 3D and get the flat front view. */
-  .scene { perspective: 2600px; perspective-origin: 50% 30%; overflow: clip; image-rendering: pixelated; }
-  .wrap, .room, .bay, .rack, .tier, .slots, .slot, .packet, .station, .desk, .post, .desk-top, .tower, .rack-head { transform-style: preserve-3d; }
-  /* Untransformed 3D containers would sit in front of the turned room and catch every click */
-  .wrap, .room, .bay, .rack, .tier, .slots, .slot, .station, .desk { pointer-events: none; }
-  .packet, .wall-bits, .monitor, .sign { pointer-events: auto; }
-  .room { --wall-z: -300px; position: relative; transform: rotateX(-8deg) rotateY(18deg); transform-origin: 0 85%; }
-  .wall3d, .floor3d { position: absolute; left: -150vw; right: -150vw; pointer-events: none; }
-  .wall3d { top: -150vh; bottom: -10px; transform: translateZ(var(--wall-z)); background: var(--tx-wall, none) var(--wall); }
-  .floor3d { top: calc(100% + 10px); height: 400vh; transform-origin: top; transform: translateZ(var(--wall-z)) rotateX(90deg);
-    background: var(--tx-floor, none) var(--floor); }
-  .floor3d::before { /* hazard line along the front of the bay */
-    content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * var(--wall-z) + 110px); height: 18px; background: var(--tx-hazard, none) var(--y); }
-  .sign { transform: translateZ(calc(var(--wall-z) + 4px)); }
-  .wall-bits { transform: translateZ(-90px); } /* nearer than the wall, so the board stays clear of the rack */
-
-  .floor { /* phones: flat floor strip under the rack */
-    position: relative; z-index: -1; height: 90px; margin-top: -64px; /* its shadow paints the rest of the floor */
-    background: var(--floor); box-shadow: 0 0 0 100vmax var(--floor); clip-path: inset(0 -100vmax -100vmax -100vmax);
-  }
-  .floor::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
-    background: var(--floor-edge); box-shadow: 0 0 0 100vmax var(--floor-edge); clip-path: inset(0 -100vmax); }
-
-  /* Bay: one two-tier rack. Uprights run the full height, a beam under each row of slots.
-     Rear posts, rear beams and side frames sit --d behind the front ones; the wire
-     deck lies flat between them. */
-  .rack { --d: 230px; --post: 18px; position: relative; padding: 0 var(--post); }
-  .post { position: absolute; top: 0; bottom: -10px; width: var(--post); background: var(--tx-post, none) var(--upright); }
-  .post::before, .post::after { content: ""; position: absolute; top: 0; bottom: 0; width: var(--post); background: inherit; filter: brightness(.72); }
-  .post::before { right: 100%; transform-origin: right; transform: rotateY(-90deg); }
-  .post::after { left: 100%; transform-origin: left; transform: rotateY(90deg); }
-  .post.fl, .post.rl { left: 0; }
-  .post.fr, .post.rr { right: 0; }
-  .post.rl, .post.rr, .head-back, .tier::after { transform: translateZ(calc(var(--post) - var(--d))); }
-  .head-back, .tier::after { /* rear beams */
-    position: absolute; left: var(--post); right: var(--post); height: 26px; filter: brightness(.8); background: var(--tx-beam, none) var(--beam); }
-  .head-back { top: 0; }
-  .tier { position: relative; }
-  .tier::after { content: ""; left: 0; right: 0; bottom: 0; }
-  .frame { /* side bracing between a front and rear post */
-    position: absolute; top: 0; bottom: -10px; width: calc(var(--d) - var(--post));
-    transform-origin: left; transform: rotateY(90deg); background: var(--upright-dark);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 90' preserveAspectRatio='none'%3E%3Cpath d='M0 1.5H36M0 1.5L36 45L0 88.5' fill='none' stroke='%23000' stroke-width='7' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 90px repeat-y; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 90' preserveAspectRatio='none'%3E%3Cpath d='M0 1.5H36M0 1.5L36 45L0 88.5' fill='none' stroke='%23000' stroke-width='7' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 90px repeat-y;
-  }
-  .frame.l { left: calc(var(--post) / 2); }
-  .frame.r { left: calc(100% - var(--post) / 2); }
-  .rack-head { /* top tie beam with the bay plate bolted on */
-    position: relative; height: 26px; display: flex; align-items: center; padding-left: 18px; background: var(--tx-beam, none) var(--beam);
-  }
-  .rack-head::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 16px; transform-origin: bottom; transform: rotateX(90deg); background: var(--beam-top); }
-  .bay-plate {
-    display: inline-flex; gap: 10px; margin: 0; padding: 5px 12px; border-radius: 2px;
-    background: var(--sign); color: var(--sign-ink); box-shadow: 0 2px 3px rgba(0,0,0,.3);
-    font: 700 11.5px/1.2 ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: .12em; text-transform: uppercase;
-  }
-  .bay-plate .code { color: var(--y); }
-  .beam-label { /* shelf label stuck on the beam under that shelf */
-    position: absolute; z-index: 2; right: 14px; bottom: 6px;
-    display: flex; align-items: center; gap: 6px; margin: 0;
-    background: #fbfaf6; color: #1c1c20; padding: 1px 6px; border-radius: 1px; box-shadow: 0 1px 1px rgba(0,0,0,.25);
-    font: 700 10px/14px ui-monospace, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase;
-  }
-  .beam-label::before { content: ""; width: 0; height: 0; border: 4px solid transparent; border-bottom: 6px solid currentColor; margin-top: -5px; }
-  .slots { position: relative; min-height: 330px; display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); }
-  /* Wire deck lying flat from the front beam back to the rear beam, with both beams' top faces */
-  .slots::before, .slot::before {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 26px; height: calc(var(--d) - var(--post)); pointer-events: none;
-    transform-origin: bottom; transform: rotateX(90deg);
-    background:
-      linear-gradient(0deg, var(--beam-top) 0 16px, transparent 16px calc(100% - 16px), var(--beam-top) calc(100% - 16px)),
-      var(--tx-deck, none);
-  }
-  /* Full-width beam under the last row, so a part-filled row still has a shelf right across */
-  .slots::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
-    background: var(--tx-beam, none) var(--beam); box-shadow: 0 6px 8px -4px var(--shadow); }
-  .slot { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 18px; min-width: 0; }
-  .slot[hidden] { display: none; }
-  .beam {
-    position: relative; height: 26px;
-    background: var(--tx-beam, none) var(--beam);
-    box-shadow: 0 6px 8px -4px var(--shadow);
-  }
-  .beam .loc {
-    position: absolute; left: 12px; top: 6px;
-    background: var(--y); color: #1c1c20; padding: 0 5px; border-radius: 1px;
-    font: 700 9px/11px ui-monospace, Consolas, monospace; letter-spacing: .08em;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
 
-  /* Packet: a wrapped ream standing back on the deck, with a real top and both sides */
-  .packet {
-    --t: 150px; /* ream depth, less than the deck's so the deck shows behind */
-    position: relative; display: block; margin: 12px 18px 0; padding: 20px 14px 16px;
-    transform: translateZ(-24px);
-    background: var(--wrap, #ccc); background-color: var(--base, #ccc);
-    color: var(--label-ink); text-decoration: none;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), inset 0 -5px 0 rgba(0,0,0,.08);
-    transition: transform .2s ease;
-  }
-  .packet::before, .packet::after, .pk-l { content: ""; position: absolute; pointer-events: none; }
-  .packet::before { /* top */
-    left: 0; right: 0; bottom: 100%; height: var(--t); transform-origin: bottom; transform: rotateX(90deg);
-    background: var(--wrap-t, var(--wrap)); background-color: var(--base, #ccc);
-  }
-  .packet::after, .pk-l { top: 0; bottom: 0; width: var(--t); background: var(--wrap-s, var(--wrap)); background-color: var(--base, #ccc); }
-  .packet::after { left: 100%; transform-origin: left; transform: rotateY(90deg); }
-  .pk-l { right: 100%; transform-origin: right; transform: rotateY(-90deg); }
-  .packet:hover, .packet:focus-within { transform: translateZ(-24px) translateY(-6px); }
-  /* The packet's front face pulls a sample sheet; links on the label sit above it */
-  .pull { position: absolute; z-index: 1; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
-  .pull:focus { outline: none; }
-  .pull:focus-visible ~ .label { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .act a, .act button { position: relative; z-index: 2; }
-  .act button.dl-btn { border: 0; cursor: pointer; }
-
-  /* Wrappers: dithered textures from the script (front, top, side), CSS gradients until then */
-  .w-stripe { --base: #fff; --wrap: var(--tx-stripe, repeating-linear-gradient(135deg, var(--m) 0 14px, #fff 14px 28px)); --wrap-t: var(--tx-stripe-t); --wrap-s: var(--tx-stripe-s); }
-  .w-kraft  { --base: #b98b5a; --wrap: var(--tx-kraft, linear-gradient(90deg, transparent 0 62%, rgba(60,30,0,.18) 62% 63%, transparent 63%)); --wrap-t: var(--tx-kraft-t); --wrap-s: var(--tx-kraft-s); }
-  .w-check  { --base: var(--y); --wrap: var(--tx-check, repeating-linear-gradient(0deg, rgba(0,0,0,.09) 0 3px, transparent 3px 14px)); --wrap-t: var(--tx-check-t); --wrap-s: var(--tx-check-s); }
-  .w-dots   { --base: var(--c); --wrap: var(--tx-dots, radial-gradient(circle, rgba(255,255,255,.5) 2.5px, transparent 3px) 0 0 / 14px 14px); --wrap-t: var(--tx-dots-t); --wrap-s: var(--tx-dots-s); }
-  .w-gloss  { --base: #1f1f25; --wrap:
-      linear-gradient(115deg, transparent 35%, rgba(255,255,255,.14) 48%, transparent 60%),
-      linear-gradient(transparent 0 78%, #c9a24a 78% 84%, transparent 84%), var(--tx-gloss, none); --wrap-t: var(--tx-gloss-t); --wrap-s: var(--tx-gloss-s); }
-  .w-band   { --base: #eef1f5; --wrap:
-      linear-gradient(transparent 0 14%, #2a5db0 14% 22%, transparent 22% 78%, #2a5db0 78% 86%, transparent 86%), var(--tx-band, none); --wrap-t: var(--tx-band-t); --wrap-s: var(--tx-band-s); }
-  .w-wave   { --base: #3f8f6b; --wrap: var(--tx-wave, repeating-radial-gradient(circle at 0 120%, transparent 0 9px, rgba(255,255,255,.16) 9px 11px)); --wrap-t: var(--tx-wave-t); --wrap-s: var(--tx-wave-s); }
-  /* QC hold sticker: red, slapped across the top of the packet like stock that isn't cleared for use */
-  .hold {
-    position: absolute; z-index: 2; top: 4px; right: 10px; transform: rotate(2.5deg); pointer-events: none;
-    background: #d7261e; color: #fff; padding: 3px 8px 3px 20px; border-radius: 1px;
-    font: 800 9.5px/1.2 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
-    box-shadow: 0 1px 2px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,255,255,.55);
-  }
-  .hold::before { /* no-entry mark */
-    content: ""; position: absolute; left: 7px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
-    background: linear-gradient(#d7261e, #d7261e) center / 6px 2px no-repeat, #fff;
-  }
-  .s-head h2 .hold { position: relative; top: -8px; right: auto; margin-left: 8px; vertical-align: middle; display: inline-block; transform: rotate(-2deg); font-size: 11px; }
-
-  /* Stock label */
-  .label {
-    position: relative; background: var(--label); color: var(--label-ink);
-    padding: 12px 14px 10px; border-radius: 2px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.3);
-    font-size: 12px; line-height: 1.4;
-  }
-  .label-top { display: flex; justify-content: space-between; gap: 8px; font: 700 9.5px/1 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--label-muted); white-space: nowrap; }
-  .label h3 { font: 800 24px/1.05 "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; letter-spacing: -0.01em; margin: 8px 0 4px; font-stretch: condensed; }
-  .label p { margin: 0 0 10px; color: var(--label-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 4.2em; }
-  .spec { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; padding: 8px 0; border-top: 1px solid var(--label-line); border-bottom: 1px solid var(--label-line); }
-  .spec dt { font: 700 9.5px/16px ui-monospace, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--label-muted); }
-  .spec dd { margin: 0; font: 11.5px/16px ui-monospace, "Cascadia Code", Consolas, monospace; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .label-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 10px; min-height: 36px; }
-  .barcode { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .barcode svg { width: 110px; height: 24px; display: block; }
-  .barcode span { font: 9px/1 ui-monospace, Consolas, monospace; letter-spacing: .1em; color: var(--label-muted); max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .act { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; font-size: 12px; }
-  .open { font-weight: 700; font-size: 13px; white-space: nowrap; color: inherit; text-decoration: none; }
-  .open:hover, .open:focus-visible { color: var(--accent); }
-  .more { font: 700 9.5px/1 ui-monospace, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--label-muted); white-space: nowrap; }
-  .packet:hover .more, .pull:focus-visible ~ .label .more { color: var(--accent); }
-  .dl-btn {
-    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-    font: 700 13px/1 system-ui, sans-serif; text-decoration: none;
-    background: var(--label-ink); color: var(--label); border-radius: 2px; padding: 8px 11px;
-  }
-  .dl-btn svg { width: 14px; height: 14px; }
-  .dl-btn:hover, .dl-btn:focus-visible { background: var(--accent); color: #fff; outline: none; }
-  .dl-btn.icon { padding: 7px; }
-  .dl-btn.alt { background: none; color: var(--label-ink); box-shadow: inset 0 0 0 1.5px var(--label-ink); }
-  .dl-btn.alt:hover, .dl-btn.alt:focus-visible { background: var(--accent); color: #fff; box-shadow: none; }
-  .dl-btn[aria-busy="true"] { opacity: .55; cursor: progress; }
-  .s-note { flex-basis: 100%; color: var(--label-muted); font-size: 12px; line-height: 1.4; }
-  .dl-btn[aria-disabled="true"] { background: transparent; color: var(--label-muted); box-shadow: inset 0 0 0 1px var(--label-line); font-weight: 600; pointer-events: none; }
-  .act .notes { color: var(--label-muted); }
-  .stamp { /* "Not published yet" overprint, in place of the Download button */
-    display: inline-block; transform: rotate(-6deg); white-space: nowrap;
-    border: 2px solid var(--m); color: var(--m); border-radius: 3px; padding: 2px 6px;
-    font: 800 11px/1.1 ui-monospace, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; opacity: .8;
+  /* Subtle CMYK registration bar at top edge */
+  .cmyk-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--c) 0 25%, var(--m) 25% 50%, #ffd400 50% 75%, var(--k) 75% 100%);
   }
 
-  /* Sample sheet: pulled from a packet, held up in front of the rack */
-  .sample-dlg { border: 0; padding: 0; background: none; max-width: min(940px, calc(100vw - 32px)); width: 100%; max-height: calc(100vh - 32px); overflow: visible; }
-  .sample-dlg::backdrop { background: rgba(20,16,10,.62); }
-  .sample-dlg[open] .sample { animation: pull-out .28s cubic-bezier(.2,.8,.3,1); }
-  @keyframes pull-out { from { transform: translateY(40px) rotate(1deg); opacity: 0; } }
-  .sample {
-    position: relative; background: var(--label); color: var(--label-ink);
-    max-height: calc(100vh - 32px); overflow: auto; padding: 0 28px 26px;
-    box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), inset 0 0 0 1px rgba(0,0,0,.08);
-    font-size: 14px; line-height: 1.5;
+  /* Top Navigation Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
   }
-  .s-band { height: 18px; margin: 0 -28px 20px; box-shadow: inset 0 -1px 0 rgba(0,0,0,.15); background: var(--wrap, #ccc); background-color: var(--base, #ccc); }
-  .s-head { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--label-ink); }
-  .s-head .label-top { justify-content: flex-start; gap: 14px; }
-  .s-head h2 { font: 800 36px/1 "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; font-stretch: condensed; letter-spacing: -0.01em; margin: 8px 0 0; }
-  .s-close {
-    margin-left: auto; flex: none; border: 1px solid var(--label-line); background: none; color: var(--label-ink); border-radius: 2px;
-    font: 700 11px/1 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; padding: 9px 11px; cursor: pointer;
+  .topbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
   }
-  .s-close:hover, .s-close:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
-  .s-body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 26px; margin-top: 20px; }
-  /* Proof: the app's own page, framed with crop marks like a printed sample */
-  .proof { margin: 0; }
-  .proof-frame {
-    position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #fff;
-    box-shadow: 0 0 0 1px var(--label-line), 0 8px 18px -10px rgba(0,0,0,.4);
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    margin-right: auto;
   }
-  .proof-wrap { position: relative; padding: 14px; }
-  .proof-wrap::before, .proof-wrap::after { /* crop marks */
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(var(--label-ink), var(--label-ink)) 14px 0 / 1px 8px,
-      linear-gradient(var(--label-ink), var(--label-ink)) 0 14px / 8px 1px,
-      linear-gradient(var(--label-ink), var(--label-ink)) calc(100% - 14px) 0 / 1px 8px,
-      linear-gradient(var(--label-ink), var(--label-ink)) 100% 14px / 8px 1px;
-    background-repeat: no-repeat;
+  .brand-mark {
+    display: grid;
+    grid-template-columns: repeat(2, 7px);
+    gap: 3px;
+    padding: 6px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
   }
-  .proof-wrap::after { transform: scaleY(-1); }
-  .proof-frame iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
-  .proof-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-  .proof-empty {
-    position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; text-align: center; padding: 20px;
-    background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(0,0,0,.035) 10px 20px), #fff;
-    color: #77746c; font: 12px/1.4 ui-monospace, Consolas, monospace;
+  .brand-mark span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: block;
   }
-  .proof-empty b { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #1d1d1f; }
-  .proof figcaption { margin-top: 2px; font: 10px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--label-muted); text-align: center; }
-  .s-about { margin: 0 0 14px; }
-  .s-info h3 { margin: 16px 0 6px; font: 700 10px/1.2 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--label-muted); }
-  .s-info ul { margin: 0; padding-left: 18px; }
-  .s-info li { margin: 3px 0; }
-  .s-info li::marker { color: var(--accent); }
-  .s-info .spec { margin-top: 16px; }
-  .s-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
-  .s-act .dl-btn { padding: 11px 14px; font-size: 14px; }
-  .s-act a:not(.dl-btn) { color: var(--label-ink); font-weight: 600; }
-  .s-act a:not(.dl-btn):hover { color: var(--accent); }
-
-  @media (max-width: 760px) {
-    .sample { padding: 0 18px 20px; }
-    .s-band { margin: 0 -18px 16px; }
-    .s-head h2 { font-size: 30px; }
-    .s-body { grid-template-columns: 1fr; gap: 16px; }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .brand-text p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.3;
   }
 
-  /* Floor spot, on the far (right) side of the rack: side projects that don't earn shelf space,
-     dumped on a pallet at a slight angle */
-  .floor-spot { margin-bottom: -10px; transform-style: preserve-3d; pointer-events: none; }
-  .floor-spot .slot { transform: translateZ(-40px) rotateY(-9deg); }
-  .floor-spot .packet { margin: 0 14px; }
-  .floor-spot .beam-label { right: 40px; bottom: 9px; }
-  .pallet { /* front face: three blocks under a top deck board; the top face lies flat behind it */
-    --pd: 200px; position: relative; height: 30px; transform-style: preserve-3d;
-    background:
-      linear-gradient(#c79a62 0 8px, transparent 8px) 0 0 / 100% 100% no-repeat,
-      linear-gradient(90deg, #a87a46 0 34px, transparent 34px calc(50% - 17px), #a87a46 calc(50% - 17px) calc(50% + 17px), transparent calc(50% + 17px) calc(100% - 34px), #a87a46 calc(100% - 34px)) 0 8px / 100% 18px no-repeat,
-      linear-gradient(transparent 26px, #b8894f 26px);
-    box-shadow: 0 6px 8px -4px var(--shadow);
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  .pallet::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--pd); transform-origin: bottom; transform: rotateX(90deg);
-    background: repeating-linear-gradient(90deg, #d2a96f 0 30px, #7a5634 30px 38px); }
-  .pallet .loc { position: absolute; left: 40px; top: 12px; background: var(--y); color: #1c1c20; padding: 0 5px; border-radius: 1px;
-    font: 700 9px/11px ui-monospace, Consolas, monospace; letter-spacing: .08em; }
 
-  @media (min-width: 761px) { .floor { display: none; } }
-  @media (max-width: 760px) {
-    /* Flat front view: no perspective, so the 3D side faces collapse edge-on */
-    .scene { perspective: none; }
-    .room { transform: none; }
-    .wall3d, .floor3d { display: none; }
-    .wrap { padding: 24px 16px 0; }
-    .room { grid-template-columns: 1fr; gap: 40px; }
-    /* No floor space for a desk: the screen is wall-mounted above the rack on its bracket */
-    /* Phone order: sign, then noticeboard and screen, then the rack */
-    .bay { display: contents; }
-    .sign { order: -2; margin-bottom: 0; }
-    .station { order: -1; margin: 0; gap: 24px; }
-    .desk { height: auto; }
-    .desk-top, .leg, .tower, .keyboard, .neck, .foot { display: none; }
-    .monitor { position: relative; left: auto; bottom: auto; width: 100%; }
-    .bezel::before { content: ""; position: absolute; z-index: -1; left: 35%; right: 35%; top: 25%; bottom: 25%; background: #4f5259; box-shadow: 0 0 0 6px #6d7079; }
-    .slots { min-height: 0; }
-    .floor-spot { margin: 0 0 54px; } /* the floor strip rises 64px into the room */
-    .floor-spot .slot { transform: none; }
-    .pallet::before { display: none; }
+  /* Search Input */
+  .search-wrap {
+    position: relative;
+    width: 240px;
   }
-  @media (max-width: 520px) {
-    .wrap { padding-top: 24px; }
-    .sign { padding: 16px 22px 18px; }
-    .slots { grid-template-columns: 1fr; }
-    .rack { --d: 24px; }
-    .packet { --t: 16px; margin-left: 12px; margin-right: calc(12px + var(--t)); padding: 16px 14px 12px; }
+  .search-wrap svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--subtle);
+    pointer-events: none;
   }
-  @media (prefers-reduced-motion: reduce) { .packet { transition: none; } }
+  .search-wrap input {
+    width: 100%;
+    height: 36px;
+    padding: 0 32px 0 32px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1 var(--sans);
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .search-wrap input::placeholder { color: var(--subtle); }
+  .search-wrap input:focus {
+    outline: none;
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-kbd {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font: 600 11px/1 var(--mono);
+    color: var(--subtle);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 3px 5px;
+    pointer-events: none;
+  }
+  .search-wrap input:focus + .search-kbd,
+  .search-wrap.has-val .search-kbd { display: none; }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: 500 13px/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .icon-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+  }
+  .icon-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .icon-btn svg { width: 15px; height: 15px; flex: none; }
+  .icon-btn.square { width: 36px; padding: 0; justify-content: center; }
+
+  /* Main Container */
+  .container {
+    max-width: 1160px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+    flex: 1;
+  }
+
+  /* Filter Toolbar */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: 500 13px/1 var(--sans);
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background .15s, color .15s, box-shadow .15s;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .tab .cnt {
+    font: 600 11px/1 var(--mono);
+    color: var(--subtle);
+    background: var(--surface-2);
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+  .tab[aria-pressed="true"] .cnt { color: var(--muted); }
+
+  .summary-text {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  .section { margin-bottom: 40px; }
+  .section:last-child { margin-bottom: 0; }
+  .section[hidden] { display: none; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .section-title h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .section-title p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Install Help Disclosure */
+  .install-help {
+    margin-bottom: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .install-help summary {
+    padding: 9px 14px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+  }
+  .install-help summary::-webkit-details-marker { display: none; }
+  .install-help summary svg {
+    width: 15px;
+    height: 15px;
+    color: var(--subtle);
+    transition: transform .15s;
+  }
+  .install-help[open] summary svg { transform: rotate(90deg); }
+  .install-help-body {
+    padding: 0 14px 12px 37px;
+    display: grid;
+    gap: 6px;
+    line-height: 1.5;
+  }
+  .install-help-body p { margin: 0; }
+  .install-help-body strong { color: var(--ink); }
+
+  /* Card Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: 600 11px/1 var(--mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .sw-stripe { background: #e4007c; }
+  .sw-band   { background: #2a5db0; }
+  .sw-wave   { background: #3f8f6b; }
+  .sw-check  { background: #eab308; }
+  .sw-dots   { background: #00a0e9; }
+  .sw-kraft  { background: #b98b5a; }
+  .sw-gloss  { background: #52525b; }
+
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meta-date {
+    font: 500 11.5px/1 var(--mono);
+    color: var(--subtle);
+  }
+  .badge-wip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 7px;
+    border-radius: 99px;
+    background: var(--wip-bg);
+    color: var(--wip-ink);
+    border: 1px solid var(--wip-border);
+    font: 600 10.5px/1 var(--mono);
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+
+  .card-title {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .card-title button {
+    all: unset;
+    cursor: pointer;
+    transition: color .15s;
+  }
+  .card-title button:hover { color: var(--accent); }
+  .card-title button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+  .card-desc {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font: 500 11.5px/1 var(--mono);
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 8px;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .card-foot .spacer { flex: 1; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: var(--radius-sm);
+    font: 600 13px/1 var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s, opacity .15s;
+  }
+  .btn svg { width: 14px; height: 14px; flex: none; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+  }
+  .btn-primary:hover { background: var(--accent); color: #fff; }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:hover {
+    background: var(--surface-2);
+    border-color: var(--ink);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    padding: 0 9px;
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .btn[aria-disabled="true"] {
+    opacity: .55;
+    pointer-events: none;
+    background: var(--surface-2);
+    color: var(--muted);
+    border-color: var(--border);
+  }
+  .btn[aria-busy="true"] {
+    opacity: .6;
+    cursor: progress;
+  }
+
+  .unpub {
+    font: 600 12px/1 var(--mono);
+    color: var(--subtle);
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+  }
+
+  /* Empty State */
+  .empty {
+    text-align: center;
+    padding: 64px 20px;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+  }
+  .empty[hidden] { display: none; }
+  .empty h3 { margin: 0 0 6px; font-size: 16px; }
+  .empty p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .footer a:hover { color: var(--accent); text-decoration: underline; }
+
+  /* Details Modal */
+  .modal-dlg {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: min(920px, calc(100vw - 32px));
+    width: 100%;
+    max-height: calc(100vh - 32px);
+    overflow: visible;
+    color: var(--ink);
+  }
+  .modal-dlg::backdrop {
+    background: rgba(10, 10, 14, .64);
+    backdrop-filter: blur(4px);
+  }
+  .modal-dlg[open] .modal {
+    animation: modal-in .18s cubic-bezier(.16, 1, .3, 1);
+  }
+  @keyframes modal-in {
+    from { opacity: 0; transform: translateY(10px) scale(.985); }
+  }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    max-height: calc(100vh - 32px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-head-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .modal-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .modal-body {
+    padding: 22px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .preview-box { margin: 0; }
+  .preview-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  .preview-frame iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 800px;
+    border: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+    background: #fff;
+  }
+  .preview-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
+  .preview-empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 4px;
+    text-align: center;
+    padding: 20px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font: 12.5px/1.4 var(--mono);
+  }
+  .preview-empty b { color: var(--ink); font-size: 13px; }
+  .preview-box figcaption {
+    margin-top: 8px;
+    font: 500 11.5px/1.3 var(--mono);
+    color: var(--subtle);
+    text-align: center;
+  }
+
+  .modal-about {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .modal-info h3 {
+    margin: 0 0 8px;
+    font: 600 11px/1 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .modal-info ul {
+    margin: 0 0 18px;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .modal-info li { margin: 4px 0; }
+  .modal-info li::marker { color: var(--accent); }
+
+  .spec-list {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .spec-list dt {
+    font: 600 11px/20px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--subtle);
+  }
+  .spec-list dd {
+    margin: 0;
+    font: 500 12.5px/20px var(--mono);
+    color: var(--ink);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .spec-list a { color: var(--accent); text-decoration: none; }
+  .spec-list a:hover { text-decoration: underline; }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 22px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .modal-actions .btn { height: 38px; padding: 0 15px; font-size: 13.5px; }
+  .modal-actions .release-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    margin-left: 4px;
+  }
+  .modal-actions .release-link:hover { color: var(--accent); text-decoration: underline; }
+  .modal-note {
+    flex-basis: 100%;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 780px) {
+    .topbar-inner { padding: 12px 16px; }
+    .search-wrap { width: 100%; order: 3; }
+    .container { padding: 20px 16px 48px; }
+    .grid { grid-template-columns: 1fr; }
+    .modal-body { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+    .modal-head { padding: 14px 18px; }
+    .modal-actions { padding: 14px 18px; }
+    .hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .btn, .icon-btn, .modal-dlg[open] .modal { transition: none; animation: none; }
+  }
 </style>
 </head>
 <body>
-<div class="scene">
-<div class="wrap">
-  <div class="room">
-    <i class="wall3d"></i><i class="floor3d"></i>
-    <main class="bay" id="bay">
-      <div class="sign">
-        <div class="cmyk" aria-hidden="true">
-          <span style="background:var(--c)"></span><span style="background:var(--m)"></span><span style="background:var(--y)"></span><span style="background:#f3f1ea"></span>
-        </div>
-        <h1>Production Tool Storage</h1>
-      </div>
-      <div class="rack">
-        <i class="post rl"></i><i class="post rr"></i><i class="head-back"></i><i class="frame l"></i><i class="frame r"></i>
-        <i class="post fl"></i><i class="post fr"></i>
-        <div class="rack-head"><h2 class="bay-plate"><span class="code">Bay A</span>Print production</h2></div>
-        <div class="tier" id="web">
-          <div class="slots" id="web-slots"></div>
-        </div>
-        <div class="tier" id="downloads">
-          <div class="slots" id="dl-slots"></div>
-        </div>
-      </div>
-    </main>
+<div class="cmyk-bar" aria-hidden="true"></div>
 
-    <aside class="floor-spot" id="floor-slots" aria-label="Floor, side projects"></aside>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <span style="background:var(--c)"></span>
+        <span style="background:var(--m)"></span>
+        <span style="background:#ffd400"></span>
+        <span style="background:var(--k)"></span>
+      </span>
+      <div class="brand-text">
+        <h1>Production Tools</h1>
+        <p>Print prepress web apps &amp; desktop utilities</p>
+      </div>
+    </a>
 
-    <aside class="station" aria-label="Workstation">
-      <div class="wall-bits">
-        <div class="board">
-          <div class="sheet">
-            <h2>Stock room notes</h2>
-            <p><b>Top shelf:</b> web apps. They open in your browser and nothing gets uploaded.</p>
-            <p><b>Bottom shelf:</b> downloads for Windows and Mac. If Windows says the installer is unrecognised, click More info, then Run anyway. If a Mac won't open it, go to System Settings › Privacy &amp; Security and click Open Anyway.</p>
-          </div>
-          <div class="sheet small">Hosted on GitHub Pages<br><a href="https://github.com/mylandurray">github.com/mylandurray</a></div>
-        </div>
-        <button class="switch" id="theme" type="button" aria-label="Lights: toggle dark mode" title="Lights"></button>
-      </div>
-      <div class="desk">
-        <div class="monitor">
-          <div class="bezel">
-            <i class="mon-shell"><i class="l"></i><i class="h"><i class="l"></i></i></i>
-            <div class="screen">
-              <div class="scr-title">STOCK LOOKUP<span class="blink">_</span></div>
-              <label class="scr-search"><span>find&gt;</span><input type="search" id="q" placeholder="name or tag" aria-label="Filter tools" autocomplete="off"></label>
-              <p class="scr-count" id="count"></p>
-            </div>
-          </div>
-          <div class="neck"></div><div class="foot"></div>
-        </div>
-        <i class="keyboard"></i>
-        <div class="desk-top"><i class="l"></i></div>
-        <i class="leg rl"></i><i class="leg rr"></i><i class="tower"><i></i><i class="l"></i></i><i class="leg fl"></i><i class="leg fr"></i>
-      </div>
-    </aside>
+    <div class="search-wrap" id="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input type="search" id="q" placeholder="Search tools, tags…" aria-label="Search tools and downloads" autocomplete="off">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+
+    <div class="top-actions">
+      <a class="icon-btn" href="stockroom.html" title="Switch to the 3D stock room view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+          <path d="m3.3 7 8.7 5 8.7-5"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span class="hide-sm">Stock room</span>
+      </a>
+      <button class="icon-btn square" id="theme" type="button" aria-label="Toggle dark mode" title="Toggle theme"></button>
+    </div>
   </div>
-  <div class="floor"></div>
-</div>
-</div>
+</header>
 
-<dialog class="sample-dlg" id="sample" aria-labelledby="s-name">
-  <article class="sample">
-    <div class="s-band" id="s-band"></div>
-    <header class="s-head">
-      <div>
-        <div class="label-top"><span>Sample sheet</span><span id="s-code"></span></div>
-        <h2 id="s-name"></h2>
-      </div>
-      <button class="s-close" type="button" id="s-close">Back on shelf ✕</button>
-    </header>
-    <div class="s-body">
-      <figure class="proof">
-        <div class="proof-wrap"><div class="proof-frame" id="s-proof"></div></div>
-        <figcaption id="s-cap"></figcaption>
-      </figure>
-      <div class="s-info">
-        <p class="s-about" id="s-about"></p>
-        <h3>On the sheet</h3>
-        <ul id="s-features"></ul>
-        <dl class="spec" id="s-spec"></dl>
-        <div class="s-act" id="s-act"></div>
+<main class="container">
+  <div class="toolbar">
+    <div class="tabs" role="group" aria-label="Filter by category" id="tabs">
+      <button class="tab" type="button" data-cat="all" aria-pressed="true">All <span class="cnt" id="cnt-all">0</span></button>
+      <button class="tab" type="button" data-cat="web" aria-pressed="false">Web apps <span class="cnt" id="cnt-web">0</span></button>
+      <button class="tab" type="button" data-cat="dl" aria-pressed="false">Desktop <span class="cnt" id="cnt-dl">0</span></button>
+      <button class="tab" type="button" data-cat="side" aria-pressed="false">Side projects <span class="cnt" id="cnt-side">0</span></button>
+    </div>
+    <div class="summary-text" id="summary"></div>
+  </div>
+
+  <section class="section" id="sec-web" aria-labelledby="h-web">
+    <div class="section-head">
+      <div class="section-title">
+        <h2 id="h-web">Web apps</h2>
+        <p>Run directly in your browser — files never leave your machine.</p>
       </div>
     </div>
+    <div class="grid" id="grid-web"></div>
+  </section>
+
+  <section class="section" id="sec-dl" aria-labelledby="h-dl">
+    <div class="section-head">
+      <div class="section-title">
+        <h2 id="h-dl">Desktop downloads</h2>
+        <p>Windows and Mac installers from GitHub Releases.</p>
+      </div>
+    </div>
+    <details class="install-help">
+      <summary>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+        First-time install notes (Windows SmartScreen &amp; macOS Gatekeeper)
+      </summary>
+      <div class="install-help-body">
+        <p><strong>Windows:</strong> If SmartScreen says the installer is unrecognised, click <em>More info</em>, then <em>Run anyway</em>.</p>
+        <p><strong>Mac:</strong> If macOS won't open the app, go to <em>System Settings › Privacy &amp; Security</em> and click <em>Open Anyway</em>.</p>
+      </div>
+    </details>
+    <div class="grid" id="grid-dl"></div>
+  </section>
+
+  <section class="section" id="sec-side" aria-labelledby="h-side">
+    <div class="section-head">
+      <div class="section-title">
+        <h2 id="h-side">Side projects</h2>
+        <p>Interactive explainers and experiments.</p>
+      </div>
+    </div>
+    <div class="grid" id="grid-side"></div>
+  </section>
+
+  <div class="empty" id="empty" hidden>
+    <h3>No matching tools</h3>
+    <p>Try a different keyword or clear the current filter.</p>
+    <button class="btn btn-secondary" type="button" id="clear-filters">Reset filters</button>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Hosted on GitHub Pages · Web apps run locally in your browser</span>
+    <div class="footer-links">
+      <a href="stockroom.html">3D Stock room view</a>
+      <a href="https://github.com/mylandurray">github.com/mylandurray</a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="modal-dlg" id="modal" aria-labelledby="m-name">
+  <article class="modal">
+    <header class="modal-head">
+      <div>
+        <div class="modal-head-meta">
+          <span class="card-cat" id="m-cat"></span>
+          <span class="badge-wip" id="m-wip" hidden>Work in progress</span>
+        </div>
+        <h2 id="m-name"></h2>
+      </div>
+      <button class="icon-btn" type="button" id="m-close" aria-label="Close details">Close ✕</button>
+    </header>
+    <div class="modal-body">
+      <figure class="preview-box">
+        <div class="preview-frame" id="m-proof"></div>
+        <figcaption id="m-cap"></figcaption>
+      </figure>
+      <div class="modal-info">
+        <p class="modal-about" id="m-about"></p>
+        <h3>Key features</h3>
+        <ul id="m-features"></ul>
+        <dl class="spec-list" id="m-spec"></dl>
+      </div>
+    </div>
+    <div class="modal-actions" id="m-act"></div>
   </article>
 </dialog>
 
+<script src="tools.js"></script>
 <script>
-// ---- Web apps --------------------------------------------------------------
-// repo: GitHub repo name (used for the link and the "milled" date)
-// url:  optional override if the app lives somewhere other than /<repo>/
-// wrap: packet wrapper — stripe, kraft, check, dots, gloss, band, wave
-// features: bullet points for the sample sheet (opened by clicking a packet)
-// shot: optional screenshot path; web apps fall back to a live preview of the app itself
-// wip: true puts a "Work in progress" hold sticker on the packet
-// floor: true leaves it off the shelves, on a pallet on the floor right of the rack (side projects)
-// offline: optional single-file build inside the app's folder, offered as a local-copy download
-//          (only for apps that work from a double-clicked file, i.e. everything inlined)
-const OWNER = "mylandurray";
-const APPS = [
-  {
-    repo: "bleedline",
-    name: "Bleedline",
-    blurb: "Add mirrored or stretched bleed and trim marks to finished-size artwork. Drop in a PDF, JPG or PNG, get a print-ready PDF back.",
-    section: "Prepress",
-    tags: ["PDF", "Bleed", "Offline"],
-    features: [
-      "Mirrored or stretched edge bleed, sized in mm",
-      "Optional trim marks on the output",
-      "Takes PDF, JPG or PNG; returns a print-ready PDF",
-      "Runs in the browser; files never leave your machine"
-    ],
-    offline: "Bleedline.html",
-    wrap: "stripe"
-  },
-  {
-    repo: "FollowTheSheet",
-    name: "How It's Done",
-    blurb: "Follow one sheet through a production digital press, from feeder to finished stack.",
-    section: "Explainers",
-    tags: ["Walkthrough", "Digital press"],
-    features: [
-      "Step-by-step path of a sheet through the press",
-      "Covers feeding, imaging, fusing and stacking",
-      "Made for new starters and curious customers"
-    ],
-    wip: true,
-    floor: true,
-    wrap: "kraft"
-  },
-  {
-    repo: "Mailroom",
-    name: "Mailroom",
-    blurb: "Turn a spreadsheet of addresses into a print-ready PDF for A4 address labels, C5 or C4 envelopes, or your own mailer design.",
-    section: "Mailroom",
-    tags: ["Labels", "Envelopes", "Mail merge"],
-    features: [
-      "A4 label sheets (Avery L7160 / J8160, 21 per sheet) or any sheet you describe",
-      "Prints straight onto C5 or C4 envelopes",
-      "Merges names and addresses onto your own PDF or image design",
-      "Spreadsheets and addresses never leave your computer"
-    ],
-    offline: "mailroom.html",
-    wrap: "band"
-  },
-  {
-    repo: "ExpoPreview",
-    name: "Expo Preview",
-    blurb: "Lay out an exhibition stand in 3D from the stock catalogue, apply client artwork, and export a mockup PDF to send.",
-    section: "Exhibitions",
-    tags: ["3D", "Stands", "Mockups"],
-    features: [
-      "Island, peninsula, corner or inline stands with shell-scheme walls",
-      "Pixlip lightboxes, backdrops, pull-ups, counters and drum tables",
-      "Drop an image or PDF onto any surface for the client's artwork",
-      "Exports a PDF with every view, a dimensioned floor plan and an artwork checklist"
-    ],
-    wip: true,
-    wrap: "wave"
-  }
-];
-
-// ---- Desktop downloads -----------------------------------------------------
-// Installers are published as GitHub Releases on one public repo (DOWNLOADS_REPO).
-// Each tool's releases are tagged "<id>-v<version>", e.g. "kongcut-v1.4.0", so one
-// repo can hold every tool. The page picks the newest non-prerelease per tool.
-// source: the (private) project repo that builds it, for your reference only.
-// Each release carries a Windows file (.exe/.msi/.zip) and Mac files named
-// "...-mac-apple-silicon..." and "...-mac-intel..." (.dmg or .zip).
-// mac: "tested" or "untested" (shown on the sheet), shot: screenshot path.
-const DOWNLOADS_REPO = "downloads";
-const DOWNLOADS = [
-  {
-    id: "kongcut",
-    name: "KongCut",
-    source: "KongCut",
-    blurb: "Lay out tagged PDFs for the Kongsberg table. Get a matched print PDF and i-script cut file, coordinate-locked.",
-    mac: "untested",
-    shot: "shots/kongcut.png",
-    tags: ["Cutting", "Kongsberg"],
-    features: [
-      "Lays out tagged PDFs on the sheet for the Kongsberg table",
-      "Writes a matched print PDF and i-script cut file together",
-      "Print and cut coordinates are locked to each other"
-    ],
-    wip: true,
-    wrap: "check"
-  },
-  {
-    id: "prepress-check",
-    name: "Prepress Check",
-    source: "Pre-Press-QuickCheck",
-    blurb: "Preflight a PDF from the right-click menu. A popup flags missing bleed, spot colours, RGB, low-res images and unembedded fonts.",
-    mac: "untested",
-    shot: "shots/prepress-check.png",
-    tags: ["PDF", "Preflight"],
-    features: [
-      "Right-click any PDF, then Prepress Check (on a Mac, drop it on the app)",
-      "Flags missing trim/bleed, spot colours, RGB and overprint",
-      "Low-res image check (300/150 ppi) and unembedded fonts",
-      "Results in a popup in well under a second; no Python needed"
-    ],
-    wrap: "dots"
-  }
-];
-// -------------------------------------------------------------------------
-
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const urlFor = a => a.url || `https://${OWNER}.github.io/${a.repo}/`;
 const offlineFor = a => a.offline && new URL(a.offline, urlFor(a)).href;
 const matches = (f, ...words) => !f || words.join(" ").toLowerCase().includes(f);
-const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>';
 
-// Decorative barcode, stable per name
-function barcode(text) {
-  let h = 2166136261;
-  for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  let x = 0, bars = "";
-  while (x < 108) {
-    h = Math.imul(h ^ (h >>> 13), 1274126177);
-    const w = 1 + (h >>> 29) % 3, gap = 1 + (h >>> 26) % 2;
-    bars += `<rect x="${x}" width="${w}" height="24"/>`;
-    x += w + gap;
-  }
-  return `<svg viewBox="0 0 110 24" fill="currentColor" aria-hidden="true">${bars}</svg>`;
-}
-const stockNo = (prefix, i) => `${prefix}-${String(i + 1).padStart(2, "0")}`;
-const appCode = a => { const set = APPS.filter(x => !!x.floor === !!a.floor); return stockNo(a.floor ? "FL" : "A2", set.indexOf(a)); };
+const ICONS = {
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+};
 
-const WIP = `<span class="hold" title="Still being built: expect rough edges">Work in progress</span>`;
-function packet({ attrs, kind, i, code, stock, name, blurb, spec, foot, wip, extra = "", base }) {
-  return `
-    <div class="slot" data-stock="${code}">
-      <div ${attrs}>
-        <i class="pk-l"></i>
-        <button class="pull" type="button" data-kind="${kind}" data-i="${i}" aria-label="${esc(name)}: details and preview"></button>
-        ${wip ? WIP : ""}
-        <div class="label">
-          <div class="label-top"><span>Stock no.</span><span>${code}</span></div>
-          ${extra}
-          <h3>${esc(name)}</h3>
-          <p>${esc(blurb)}</p>
-          <dl class="spec">${spec.map(([k, v, cls]) => `<dt>${k}</dt><dd${cls ? ` class="${cls}"` : ""}>${v}</dd>`).join("")}</dl>
-          <div class="label-foot">
-            <div class="barcode">${barcode(stock)}<span>${esc(stock.toUpperCase())}</span></div>
-            <div class="act">${foot}</div>
-          </div>
-        </div>
-      </div>
-      ${base || `<div class="beam"><span class="loc">${code}</span></div>`}
-    </div>`;
-}
-
-function render(filter = "") {
-  const f = filter.trim().toLowerCase();
-  const apps = APPS.filter(a => matches(f, a.name, a.blurb, a.section, a.wip ? "wip work in progress" : "", ...a.tags));
-  const dls = DOWNLOADS.filter(d => matches(f, d.name, d.blurb, "windows mac download", d.wip ? "wip work in progress" : "", ...d.tags));
-
-  const webPacket = a => packet({
-    attrs: `class="packet w-${a.wrap}"`, kind: "web", i: APPS.indexOf(a),
-    code: appCode(a), wip: a.wip, base: a.floor && `<div class="pallet"><span class="loc">${appCode(a)}</span><p class="beam-label">Side project</p></div>`, stock: a.repo, name: a.name, blurb: a.blurb,
-    spec: [
-      ["Grade", esc(a.section)],
-      ["Finish", esc(a.tags.join(" · "))],
-      ["Format", "Web app"],
-      ["Milled", "—", `milled" data-repo="${esc(a.repo)}`]
-    ],
-    foot: `<span class="more">Details</span>${a.offline ? `<a class="dl-btn icon save" href="${esc(offlineFor(a))}" download="${esc(a.offline)}" title="Download a local copy (one HTML file)" aria-label="Download a local copy of ${esc(a.name)}">${DL_ICON}</a>` : ""}<a class="open" href="${esc(urlFor(a))}">Open →</a>`
-  });
-  $("#web-slots").innerHTML = apps.filter(a => !a.floor).map(webPacket).join("");
-  $("#floor-slots").innerHTML = apps.filter(a => a.floor).map(webPacket).join("");
-
-  $("#dl-slots").innerHTML = dls.map(d => packet({
-    attrs: `class="packet w-${d.wrap}" data-id="${esc(d.id)}"`, kind: "dl", i: DOWNLOADS.indexOf(d),
-    code: stockNo("A1", DOWNLOADS.indexOf(d)), wip: d.wip, stock: d.id, name: d.name, blurb: d.blurb,
-    spec: [
-      ["Grade", esc(d.tags.join(" · "))],
-      ["Format", "Windows · Mac"],
-      ["Version", "—", "ver"],
-      ["Packed", "—", "packed"]
-    ],
-    foot: `<span class="dl-btn" aria-disabled="true">${DL_ICON}Checking…</span>`
-  })).join("");
-
-  // Shelf labels live on the beam under each shelf
-  $("#web-slots").insertAdjacentHTML("beforeend", `<p class="beam-label">Top shelf · Web apps</p>`);
-  $("#dl-slots").insertAdjacentHTML("beforeend", `<p class="beam-label">Bottom shelf · Downloads</p>`);
-  const n = apps.length + dls.length, total = APPS.length + DOWNLOADS.length;
-  $("#count").textContent = !n ? "Nothing on the shelves matches that." : n === total ? `${total} items in stock.` : `${n} of ${total} items match.`;
-  fillDates();
-  fillReleases();
-}
+let activeCat = "all";
+let query = "";
 
 function ago(iso) {
   const days = Math.floor((Date.now() - new Date(iso)) / 864e5);
   if (days < 1) return "today";
   if (days < 2) return "yesterday";
-  if (days < 30) return `${days} days ago`;
+  if (days < 30) return `${days}d ago`;
   return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 }
+const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 
-// Last-updated dates from the public GitHub API (cached for an hour; silently skipped if it fails)
+// Theme toggle (shared with stockroom.html via localStorage "theme")
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch {}
+function isDark() {
+  return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function syncThemeIcon() {
+  const dark = isDark();
+  $("#theme").innerHTML = dark ? ICONS.sun : ICONS.moon;
+  $("#theme").title = dark ? "Switch to light mode" : "Switch to dark mode";
+}
+$("#theme").addEventListener("click", () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  syncThemeIcon();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeIcon);
+syncThemeIcon();
+
+// Render cards
+function webCard(a) {
+  const i = APPS.indexOf(a);
+  return `
+    <article class="card" data-kind="web" data-i="${i}">
+      <div class="card-meta">
+        <span class="card-cat"><span class="swatch sw-${esc(a.wrap)}"></span>${esc(a.section)}</span>
+        <div class="card-badges">
+          ${a.wip ? '<span class="badge-wip" title="Still being built: expect rough edges">WIP</span>' : ""}
+          <span class="meta-date milled" data-repo="${esc(a.repo)}"></span>
+        </div>
+      </div>
+      <h3 class="card-title"><button type="button" data-open="web:${i}">${esc(a.name)}</button></h3>
+      <p class="card-desc">${esc(a.blurb)}</p>
+      <div class="tags">${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="card-foot">
+        <a class="btn btn-primary" href="${esc(urlFor(a))}">Open ${ICONS.ext}</a>
+        ${a.offline ? `<a class="btn btn-secondary save" href="${esc(offlineFor(a))}" download="${esc(a.offline)}" title="Download a single-file HTML copy for offline use">${ICONS.dl}Offline</a>` : ""}
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" type="button" data-open="web:${i}">Details</button>
+      </div>
+    </article>`;
+}
+
+function dlCard(d) {
+  const i = DOWNLOADS.indexOf(d);
+  return `
+    <article class="card" data-kind="dl" data-id="${esc(d.id)}" data-i="${i}">
+      <div class="card-meta">
+        <span class="card-cat"><span class="swatch sw-${esc(d.wrap)}"></span>Windows · Mac</span>
+        <div class="card-badges">
+          ${d.wip ? '<span class="badge-wip" title="Still being built: expect rough edges">WIP</span>' : ""}
+          <span class="meta-date ver-meta"></span>
+        </div>
+      </div>
+      <h3 class="card-title"><button type="button" data-open="dl:${i}">${esc(d.name)}</button></h3>
+      <p class="card-desc">${esc(d.blurb)}</p>
+      <div class="tags">${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="card-foot dl-foot">
+        <span class="btn" aria-disabled="true">${ICONS.dl}Checking…</span>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" type="button" data-open="dl:${i}">Details</button>
+      </div>
+    </article>`;
+}
+
+function render() {
+  const f = query.trim().toLowerCase();
+  const webAll = APPS.filter(a => !a.floor);
+  const sideAll = APPS.filter(a => a.floor);
+
+  const webList = webAll.filter(a => matches(f, a.name, a.blurb, a.section, a.offline ? "offline html" : "", a.wip ? "wip work in progress" : "", ...a.tags));
+  const dlList = DOWNLOADS.filter(d => matches(f, d.name, d.blurb, "windows mac desktop download", d.wip ? "wip work in progress" : "", ...d.tags));
+  const sideList = sideAll.filter(a => matches(f, a.name, a.blurb, a.section, "side project", a.wip ? "wip work in progress" : "", ...a.tags));
+
+  $("#cnt-all").textContent = webList.length + dlList.length + sideList.length;
+  $("#cnt-web").textContent = webList.length;
+  $("#cnt-dl").textContent = dlList.length;
+  $("#cnt-side").textContent = sideList.length;
+
+  const showWeb = (activeCat === "all" || activeCat === "web") && webList.length > 0;
+  const showDl = (activeCat === "all" || activeCat === "dl") && dlList.length > 0;
+  const showSide = (activeCat === "all" || activeCat === "side") && sideList.length > 0;
+
+  $("#sec-web").hidden = !showWeb;
+  $("#sec-dl").hidden = !showDl;
+  $("#sec-side").hidden = !showSide;
+
+  $("#grid-web").innerHTML = showWeb ? webList.map(webCard).join("") : "";
+  $("#grid-dl").innerHTML = showDl ? dlList.map(dlCard).join("") : "";
+  $("#grid-side").innerHTML = showSide ? sideList.map(webCard).join("") : "";
+
+  const shown = (showWeb ? webList.length : 0) + (showDl ? dlList.length : 0) + (showSide ? sideList.length : 0);
+  const total = APPS.length + DOWNLOADS.length;
+  $("#empty").hidden = shown > 0;
+  $("#summary").textContent = shown === total
+    ? `${total} tools available`
+    : `Showing ${shown} of ${total} tools`;
+
+  fillDates();
+  fillReleases();
+}
+
+// GitHub repo last-updated dates (cached 1h in localStorage)
 const dates = {};
 async function loadDates() {
   let cache = null;
@@ -815,12 +1083,12 @@ async function loadDates() {
 function fillDates() {
   document.querySelectorAll(".milled[data-repo]").forEach(el => {
     const d = dates[el.dataset.repo];
-    el.textContent = d ? ago(d) : "—";
+    el.textContent = d ? ago(d) : "";
+    if (d) el.title = `Updated ${new Date(d).toLocaleDateString()}`;
   });
 }
 
-// Latest release per tool from the downloads repo's Releases (one API call, cached for 10 minutes).
-// releases === null means the repo isn't reachable yet, so every packet is stamped "Not published yet".
+// Latest release per desktop tool (cached 10m in localStorage)
 let releases;
 async function loadReleases() {
   let cache = null;
@@ -837,7 +1105,6 @@ async function loadReleases() {
   fillReleases();
 }
 function latestFor(d) {
-  // API returns newest first; the first tag with this tool's prefix wins
   const rel = (releases || []).find(x => x.tag.startsWith(d.id + "-v"));
   if (!rel) return null;
   const isMac = a => /mac|\.dmg$/i.test(a.name);
@@ -848,220 +1115,165 @@ function latestFor(d) {
   if (!win && !macs.length) return null;
   return { ...rel, win, macs, version: rel.tag.slice(d.id.length + 2) };
 }
-const winBtn = rel => rel.win ? `<a class="dl-btn" href="${esc(rel.win.url)}" download title="${esc(rel.win.name)}">${DL_ICON}Windows</a>` : "";
-const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
+const winBtn = rel => rel.win
+  ? `<a class="btn btn-primary" href="${esc(rel.win.url)}" download title="${esc(rel.win.name)} (${mb(rel.win.size)})">${ICONS.dl}Windows</a>`
+  : "";
+
 function fillReleases() {
-  if (releases === undefined) return; // still loading
-  DOWNLOADS.forEach(d => {
-    const pk = document.querySelector(`.packet[data-id="${d.id}"]`);
-    if (!pk) return;
+  if (releases === undefined) return;
+  DOWNLOADS.forEach((d, i) => {
+    const card = document.querySelector(`.card[data-id="${d.id}"]`);
+    if (!card) return;
     const rel = latestFor(d);
-    pk.querySelector(".ver").textContent = rel ? `v${rel.version}` : "—";
-    pk.querySelector(".packed").textContent = rel ? ago(rel.date) : "—";
-    // Mac has two builds (chip), so its button opens the sheet to choose
-    pk.querySelector(".act").innerHTML = `<span class="more">Details</span>` + (rel ? `
-      ${winBtn(rel)}
-      ${rel.macs.length ? `<button class="dl-btn alt" type="button" data-pull="${DOWNLOADS.indexOf(d)}">${DL_ICON}Mac</button>` : ""}` : `
-      <span class="stamp">Not published yet</span>`);
-  });
-}
-
-// Theme toggle (remembers choice per browser)
-const root = document.documentElement;
-try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch {}
-$("#theme").addEventListener("click", () => {
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
-  paintTextures();
-});
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paintTextures);
-
-// Dithered textures: every surface is painted as a tiny tile on a canvas, Bayer-dithered to
-// one fixed palette and shown at 2-3 px per texel (the scene renders pixelated). Colours come
-// from the theme variables, so the lights switch repaints them.
-const PAL = ["#1c1c20", "#fbfaf6", "#7d8088", "#b7bac0", "#2f5d9a", "#16294a", "#5d8fd0", "#e2662b", "#9a3f14", "#f3a06a",
-  "#b98b5a", "#7a5634", "#e0c79c", "#e4007c", "#00a0e9", "#ffd400", "#d7cfc0", "#a39b8d", "#d7261e", "#3f8f6b",
-  "#e7e3da", "#cdc8bd", "#b3ad9f"]; // the last three: wall and floor, so big flat areas stay calm
-const PAL_DARK = ["#17171b", "#222226", "#2f2f35", "#3d4047", "#1d3657", "#2a4b78", "#8a3c15", "#b9531f"];
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => v / 16 - .5);
-const toRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-function texture(w, h, px, paint, pal, bright = 1) {
-  const cv = Object.assign(document.createElement("canvas"), { width: w, height: h }), c = cv.getContext("2d");
-  let seed = w * 73 + h * 151;
-  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  paint(c, w, h, rnd);
-  const img = c.getImageData(0, 0, w, h), p = img.data;
-  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
-    if (p[i + 3] < 110) { p[i + 3] = 0; continue; }
-    const d = BAYER[(y & 3) * 4 + (x & 3)] * 56 + (rnd() - .5) * 12;
-    const r = p[i] * bright + d, g = p[i + 1] * bright + d, b = p[i + 2] * bright + d;
-    let best = pal[0], bd = Infinity;
-    for (const q of pal) { const e = 2 * (r - q[0]) ** 2 + 4 * (g - q[1]) ** 2 + 3 * (b - q[2]) ** 2; if (e < bd) { bd = e; best = q; } }
-    p[i] = best[0]; p[i + 1] = best[1]; p[i + 2] = best[2]; p[i + 3] = 255;
-  }
-  c.putImageData(img, 0, 0);
-  return `url(${cv.toDataURL()}) 0 0 / ${w * px}px ${h * px}px`;
-}
-function paintTextures() {
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  const cs = getComputedStyle(root), v = n => cs.getPropertyValue(n).trim();
-  const pal = (dark ? PAL.concat(PAL_DARK) : PAL).map(toRgb);
-  const set = (name, w, h, px, paint, bright) => root.style.setProperty(name, texture(w, h, px, paint, pal, bright));
-  const fill = (c, col, x, y, w, h) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
-  const specks = (c, w, h, n, rnd, cols) => { for (let i = 0; i < n; i++) fill(c, cols[i % cols.length], rnd() * w | 0, rnd() * h | 0, 1, 1); };
-
-  set("--tx-post", 9, 12, 2, (c, w, h) => {
-    fill(c, v("--upright"), 0, 0, w, h); fill(c, "rgba(255,255,255,.25)", 0, 0, 1, h); fill(c, "rgba(0,0,0,.3)", w - 1, 0, 1, h);
-    fill(c, "#0d1a2e", 3, 3, 3, 4); fill(c, "rgba(255,255,255,.2)", 3, 7, 3, 1);
-  });
-  set("--tx-beam", 16, 13, 2, (c, w, h, rnd) => {
-    fill(c, v("--beam"), 0, 0, w, h); fill(c, v("--beam-top"), 0, 0, w, 1); fill(c, "rgba(0,0,0,.25)", 0, 8, w, 1); fill(c, v("--beam-dark"), 0, 9, w, 4);
-    specks(c, w, h, 6, rnd, ["rgba(0,0,0,.3)", "rgba(255,255,255,.3)"]);
-  });
-  set("--tx-deck", 8, 8, 2, c => {
-    c.clearRect(0, 0, 8, 8); fill(c, v("--deck"), 0, 0, 8, 1); fill(c, v("--deck"), 0, 0, 1, 8);
-    fill(c, "rgba(0,0,0,.55)", 1, 1, 7, 1); fill(c, "rgba(0,0,0,.55)", 1, 1, 1, 7);
-  });
-  set("--tx-wall", 56, 28, 3, (c, w, h, rnd) => {
-    fill(c, v("--wall"), 0, 0, w, h); fill(c, "rgba(0,0,0,.12)", 0, 0, w, h);
-    for (let r = 0; r < 2; r++) for (let b = -1; b < 2; b++) {
-      const x = b * 28 + r * 14, y = r * 14;
-      fill(c, v("--wall"), x + 1, y + 1, 27, 13); fill(c, `rgba(${rnd() < .5 ? "0,0,0" : "255,255,255"},${rnd() * .06})`, x + 1, y + 1, 27, 13);
-      fill(c, "rgba(255,255,255,.18)", x + 1, y + 1, 27, 1);
+    const meta = card.querySelector(".ver-meta");
+    if (rel) {
+      meta.textContent = `v${rel.version} · ${ago(rel.date)}`;
+      meta.title = `Published ${new Date(rel.date).toLocaleDateString()}`;
+    } else {
+      meta.textContent = "";
     }
-    specks(c, w, h, 60, rnd, ["rgba(0,0,0,.1)", "rgba(255,255,255,.2)"]);
+    const foot = card.querySelector(".dl-foot");
+    const macBtn = rel && rel.macs.length
+      ? (rel.macs.length === 1
+          ? `<a class="btn btn-secondary" href="${esc(rel.macs[0].asset.url)}" download title="${esc(rel.macs[0].asset.name)}">${ICONS.dl}Mac</a>`
+          : `<button class="btn btn-secondary" type="button" data-open="dl:${i}">${ICONS.dl}Mac</button>`)
+      : "";
+    foot.innerHTML = (rel
+      ? `${winBtn(rel)}${macBtn}`
+      : `<span class="unpub">Not published yet</span>`)
+      + `<span class="spacer"></span><button class="btn btn-ghost" type="button" data-open="dl:${i}">Details</button>`;
   });
-  set("--tx-floor", 32, 32, 2, (c, w, h, rnd) => { fill(c, v("--floor"), 0, 0, w, h); specks(c, w, h, 140, rnd, ["rgba(0,0,0,.14)", "rgba(255,255,255,.2)"]); });
-  set("--tx-hazard", 16, 9, 2, c => { for (let y = 0; y < 9; y++) for (let x = 0; x < 16; x++) fill(c, (x + y) % 16 < 8 ? "#1c1c20" : "#ffd400", x, y, 1, 1); });
-  set("--tx-desk", 16, 16, 2, (c, w, h, rnd) => { fill(c, "#e9e5dc", 0, 0, w, h); specks(c, w, h, 30, rnd, ["rgba(0,0,0,.08)"]); });
-
-  // Packet wrappers: front, top (lighter) and side (darker)
-  const wraps = {
-    stripe: [14, 14, c => { for (let y = 0; y < 14; y++) for (let x = 0; x < 14; x++) fill(c, (x + y) % 14 < 7 ? "#e4007c" : "#fff", x, y, 1, 1); }],
-    kraft: [32, 32, (c, w, h, rnd) => { fill(c, "#b98b5a", 0, 0, w, h); specks(c, w, h, 90, rnd, ["rgba(60,30,0,.25)", "rgba(255,240,210,.25)"]); fill(c, "rgba(60,30,0,.3)", 20, 0, 1, h); }],
-    check: [8, 8, c => { fill(c, "#ffd400", 0, 0, 8, 8); fill(c, "rgba(0,0,0,.3)", 0, 0, 8, 1); fill(c, "rgba(0,0,0,.3)", 0, 0, 1, 8); }],
-    dots: [8, 8, c => { fill(c, "#00a0e9", 0, 0, 8, 8); fill(c, "rgba(255,255,255,.7)", 3, 3, 2, 2); }],
-    gloss: [16, 16, (c, w, h, rnd) => { fill(c, "#1f1f25", 0, 0, w, h); specks(c, w, h, 10, rnd, ["rgba(255,255,255,.15)"]); }],
-    band: [16, 16, (c, w, h, rnd) => { fill(c, "#eef1f5", 0, 0, w, h); specks(c, w, h, 10, rnd, ["rgba(0,0,0,.08)"]); }],
-    wave: [16, 8, c => { fill(c, "#3f8f6b", 0, 0, 16, 8);
-      for (let x = 0; x < 16; x++) fill(c, "rgba(255,255,255,.35)", x, (8 + Math.round(2 * Math.sin(x / 16 * 2 * Math.PI))) % 8, 1, 1); }],
-  };
-  for (const [k, [w, h, paint]] of Object.entries(wraps)) {
-    set(`--tx-${k}`, w, h, 2, paint);
-    set(`--tx-${k}-t`, w, h, 2, paint, 1.18);
-    set(`--tx-${k}-s`, w, h, 2, paint, .72);
-  }
 }
-paintTextures();
 
-// Sample sheet: click a packet to pull it off the shelf for a closer look
-const dlg = $("#sample");
+// Details & Preview Modal
+const dlg = $("#modal");
 function fitProof() {
-  const f = $("#s-proof iframe");
-  if (f) f.style.transform = `scale(${$("#s-proof").clientWidth / 1280})`;
+  const f = $("#m-proof iframe");
+  if (f) f.style.transform = `scale(${$("#m-proof").clientWidth / 1280})`;
 }
-function openSample(kind, i) {
+function openDetails(kind, i) {
   const web = kind === "web", it = (web ? APPS : DOWNLOADS)[i];
+  if (!it) return;
   const rel = web ? null : latestFor(it);
-  $("#s-band").className = `s-band w-${it.wrap}`;
-  $("#s-code").textContent = web ? appCode(it) : stockNo("A1", i);
-  $("#s-name").innerHTML = esc(it.name) + (it.wip ? ` ${WIP}` : "");
-  $("#s-about").textContent = it.blurb;
-  $("#s-features").innerHTML = (it.features || []).map(x => `<li>${esc(x)}</li>`).join("");
+  $("#m-cat").innerHTML = `<span class="swatch sw-${esc(it.wrap)}"></span>${esc(web ? it.section : "Windows · Mac")}`;
+  $("#m-wip").hidden = !it.wip;
+  $("#m-name").textContent = it.name;
+  $("#m-about").textContent = it.blurb;
+  $("#m-features").innerHTML = (it.features || []).map(x => `<li>${esc(x)}</li>`).join("");
+
   const spec = web ? [
-    ["Grade", esc(it.section)], ["Finish", esc(it.tags.join(" · "))], ["Format", "Web app, runs in the browser"],
+    ["Category", esc(it.section)],
+    ["Format", "Web app (runs in browser)"],
     ["Status", it.wip ? "Work in progress" : "Ready to use"],
-    ["Milled", dates[it.repo] ? ago(dates[it.repo]) : "—"],
-    ["Offline", it.offline ? `Yes · ${esc(it.offline)}` : "Online only"], ["Source", `<a href="https://github.com/${OWNER}/${esc(it.repo)}">${esc(it.repo)}</a>`]
+    ["Updated", dates[it.repo] ? ago(dates[it.repo]) : "—"],
+    ["Offline", it.offline ? `Yes · ${esc(it.offline)}` : "Online only"],
+    ["Source", `<a href="https://github.com/${OWNER}/${esc(it.repo)}">${esc(OWNER)}/${esc(it.repo)}</a>`]
   ] : [
-    ["Grade", esc(it.tags.join(" · "))], ["Format", `Windows · Mac${it.mac === "untested" ? " (not yet tested on a Mac)" : ""}`],
+    ["Platforms", `Windows · Mac${it.mac === "untested" ? " (untested on Mac)" : ""}`],
     ["Status", it.wip ? "Work in progress" : "Ready to use"],
-    ["Version", rel ? `v${esc(rel.version)}` : "—"], ["Packed", rel ? ago(rel.date) : "—"],
-    ["Size", rel ? [rel.win && `Windows ${mb(rel.win.size)}`, ...rel.macs.map(m => `Mac ${mb(m.asset.size)}`)].filter(Boolean).slice(0, 2).join(" · ") : "Not published yet"]
+    ["Version", rel ? `v${esc(rel.version)}` : "—"],
+    ["Published", rel ? ago(rel.date) : "—"],
+    ["File size", rel ? [rel.win && `Win ${mb(rel.win.size)}`, ...rel.macs.map(m => `Mac ${mb(m.asset.size)}`)].filter(Boolean).slice(0, 2).join(" · ") : "Not published yet"]
   ];
-  $("#s-spec").innerHTML = spec.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
-  $("#s-act").innerHTML = web
-    ? `<a class="dl-btn" href="${esc(urlFor(it))}">Open ${esc(it.name)} →</a>` + (it.offline
-        ? `<a class="dl-btn alt save" href="${esc(offlineFor(it))}" download="${esc(it.offline)}">${DL_ICON}Local copy</a>
-           <small class="s-note">One HTML file. Save it to a PC or shared drive and double-click it to use it offline in Chrome or Edge.</small>` : "")
-    : rel ? winBtn(rel) + rel.macs.map(m => `<a class="dl-btn alt" href="${esc(m.asset.url)}" download title="${esc(m.asset.name)}">${DL_ICON}Mac · ${m.chip}</a>`).join("")
-          + `<a href="${esc(rel.url)}">What's new</a>
-             <small class="s-note">Mac: pick Apple silicon for M1 or newer, Intel for older Macs (Apple menu › About This Mac shows which).${it.mac === "untested" ? " The Mac build hasn't been tested on a Mac yet." : ""} If macOS won't open it, go to System Settings › Privacy &amp; Security and click Open Anyway.</small>`
-          : `<span class="stamp">Not published yet</span>`;
-  // Proof: screenshot if there is one, else a live (non-interactive) view of the web app, else a blank
-  const proof = $("#s-proof");
+  $("#m-spec").innerHTML = spec.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+
+  $("#m-act").innerHTML = web
+    ? `<a class="btn btn-primary" href="${esc(urlFor(it))}">Open ${esc(it.name)} ${ICONS.ext}</a>` + (it.offline
+        ? `<a class="btn btn-secondary save" href="${esc(offlineFor(it))}" download="${esc(it.offline)}">${ICONS.dl}Download offline copy</a>
+           <span class="modal-note">Single HTML file — save it to a PC or shared drive and double-click to run offline in Chrome or Edge.</span>` : "")
+    : rel
+      ? winBtn(rel)
+        + rel.macs.map(m => `<a class="btn btn-secondary" href="${esc(m.asset.url)}" download title="${esc(m.asset.name)} (${mb(m.asset.size)})">${ICONS.dl}Mac · ${m.chip}</a>`).join("")
+        + `<a class="release-link" href="${esc(rel.url)}">What's new →</a>
+           <span class="modal-note">Mac: pick Apple silicon for M1 or newer, Intel for older Macs (Apple menu › About This Mac).${it.mac === "untested" ? " The Mac build hasn't been tested on a Mac yet." : ""} If macOS won't open it, go to System Settings › Privacy &amp; Security and click Open Anyway.</span>`
+      : `<span class="unpub">Not published yet</span>`;
+
+  const proof = $("#m-proof");
   if (it.shot) {
     proof.innerHTML = `<img src="${esc(it.shot)}" alt="${esc(it.name)} screenshot">`;
-    $("#s-cap").textContent = web ? "Screenshot" : "Screenshot · sample job";
+    $("#m-cap").textContent = web ? "Screenshot" : "Screenshot · sample job";
   } else if (web) {
-    proof.innerHTML = `<div class="proof-empty"><b>Pulling sample…</b></div><iframe src="${esc(urlFor(it))}" title="${esc(it.name)} preview" tabindex="-1" loading="lazy"></iframe>`;
-    $("#s-cap").textContent = "Live sample · open it to use it";
+    proof.innerHTML = `<div class="preview-empty"><b>Loading live preview…</b></div><iframe src="${esc(urlFor(it))}" title="${esc(it.name)} preview" tabindex="-1" loading="lazy"></iframe>`;
+    $("#m-cap").textContent = "Live preview · open the app to use it";
   } else {
-    proof.innerHTML = `<div class="proof-empty"><b>No sample printed yet</b>Screenshot to follow</div>`;
-    $("#s-cap").textContent = "Desktop tool · Windows and Mac";
+    proof.innerHTML = `<div class="preview-empty"><b>No preview yet</b>Screenshot to follow</div>`;
+    $("#m-cap").textContent = "Desktop utility · Windows & Mac";
   }
+
   dlg.showModal();
   fitProof();
 }
-function closeSample() {
-  dlg.close();
-}
-dlg.addEventListener("close", () => { $("#s-proof").innerHTML = ""; });
-dlg.addEventListener("click", e => { if (e.target === dlg) closeSample(); }); // click outside the sheet
-$("#s-close").addEventListener("click", closeSample);
-document.addEventListener("click", e => {
-  const b = e.target.closest(".pull"), m = e.target.closest("[data-pull]");
-  if (b) openSample(b.dataset.kind, +b.dataset.i);
-  else if (m) openSample("dl", +m.dataset.pull);
-});
+dlg.addEventListener("close", () => { $("#m-proof").innerHTML = ""; });
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("#m-close").addEventListener("click", () => dlg.close());
 addEventListener("resize", fitProof);
 
-// On a desktop screen, scale the whole room (sign, rack and desk) so it fits the window
-// without scrolling. Zoom changes the room's width in CSS pixels and so its layout, hence
-// a few passes. Phones keep the stacked layout and scroll; very short windows stop at
-// MIN_ZOOM and scroll rather than shrink the labels past reading.
-const MIN_ZOOM = 0.7;
-const wrapEl = $(".wrap"), roomEl = $(".room");
-function fitRoom() {
-  wrapEl.style.zoom = "";
-  if (innerWidth <= 760) return;
-  let z = 1;
-  for (let i = 0; i < 4; i++) {
-    const need = roomEl.getBoundingClientRect().bottom + scrollY + 70 * z; // the floor in front of the room
-    const next = Math.max(MIN_ZOOM, Math.min(1, z * innerHeight / need));
-    if (Math.abs(next - z) < 0.005) break;
-    wrapEl.style.zoom = z = next;
-  }
-}
-let fitQueued = 0;
-addEventListener("resize", () => { cancelAnimationFrame(fitQueued); fitQueued = requestAnimationFrame(fitRoom); });
-
-// Local copies: the download attribute is ignored cross-origin, so fetch the file and save it as a blob.
-// GitHub Pages allows cross-origin reads; if the fetch fails anyway, the plain link opens the file instead.
+// Delegated clicks: open details & cross-origin offline HTML blob downloads
 document.addEventListener("click", async e => {
+  const openBtn = e.target.closest("[data-open]");
+  if (openBtn) {
+    const [kind, idx] = openBtn.dataset.open.split(":");
+    return openDetails(kind, +idx);
+  }
   const a = e.target.closest("a.save");
   if (!a || a.dataset.busy) return;
   e.preventDefault();
-  a.dataset.busy = 1; a.setAttribute("aria-busy", "true");
+  a.dataset.busy = 1;
+  a.setAttribute("aria-busy", "true");
   try {
     const r = await fetch(a.href);
     if (!r.ok) throw 0;
     const url = URL.createObjectURL(await r.blob());
     const tmp = Object.assign(document.createElement("a"), { href: url, download: a.getAttribute("download") });
-    document.body.append(tmp); tmp.click(); tmp.remove();
+    document.body.append(tmp);
+    tmp.click();
+    tmp.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1e4);
-  } catch { location.href = a.href; }
-  delete a.dataset.busy; a.removeAttribute("aria-busy");
+  } catch {
+    location.href = a.href;
+  }
+  delete a.dataset.busy;
+  a.removeAttribute("aria-busy");
 });
 
-$("#q").addEventListener("input", e => render(e.target.value));
-$("#q").value = "";
+// Category filter tabs
+$("#tabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(t === btn)));
+  render();
+});
+
+// Search input & "/" shortcut
+const qEl = $("#q"), qWrap = $("#search-wrap");
+qEl.addEventListener("input", () => {
+  query = qEl.value;
+  qWrap.classList.toggle("has-val", !!query);
+  render();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !dlg.open && document.activeElement !== qEl && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+    e.preventDefault();
+    qEl.focus();
+  } else if (e.key === "Escape" && document.activeElement === qEl && query) {
+    qEl.value = query = "";
+    qWrap.classList.remove("has-val");
+    render();
+  }
+});
+$("#clear-filters").addEventListener("click", () => {
+  qEl.value = query = "";
+  qWrap.classList.remove("has-val");
+  activeCat = "all";
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.cat === "all")));
+  render();
+});
+
+qEl.value = "";
 render();
-fitRoom();
-document.fonts.ready.then(fitRoom);
 loadDates();
-loadReleases().then(fitRoom);
+loadReleases();
 </script>
 </body>
 </html>

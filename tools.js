@@ -1,0 +1,116 @@
+// Shared catalog of web apps and desktop downloads for both the dashboard
+// (index.html) and the 3D stock room view (stockroom.html).
+//
+// Web apps:
+// - repo: GitHub repo name (used for the link and the last-updated date)
+// - url: optional override if the app lives somewhere other than /<repo>/
+// - wrap: stock-room packet wrapper (stripe, kraft, check, dots, gloss, band, wave)
+// - features: bullet points shown in the details modal
+// - shot: optional screenshot path; web apps fall back to a live preview
+// - wip: true marks the tool as "Work in progress"
+// - floor: true places it in Side projects (and on the floor pallet in stockroom.html)
+// - offline: optional single-file HTML build inside the app's folder for offline download
+const OWNER = "mylandurray";
+const APPS = [
+  {
+    repo: "bleedline",
+    name: "Bleedline",
+    blurb: "Add mirrored or stretched bleed and trim marks to finished-size artwork. Drop in a PDF, JPG or PNG, get a print-ready PDF back.",
+    section: "Prepress",
+    tags: ["PDF", "Bleed", "Offline"],
+    features: [
+      "Mirrored or stretched edge bleed, sized in mm",
+      "Optional trim marks on the output",
+      "Takes PDF, JPG or PNG; returns a print-ready PDF",
+      "Runs in the browser; files never leave your machine"
+    ],
+    offline: "Bleedline.html",
+    wrap: "stripe"
+  },
+  {
+    repo: "FollowTheSheet",
+    name: "How It's Done",
+    blurb: "Follow one sheet through a production digital press, from feeder to finished stack.",
+    section: "Explainers",
+    tags: ["Walkthrough", "Digital press"],
+    features: [
+      "Step-by-step path of a sheet through the press",
+      "Covers feeding, imaging, fusing and stacking",
+      "Made for new starters and curious customers"
+    ],
+    wip: true,
+    floor: true,
+    wrap: "kraft"
+  },
+  {
+    repo: "Mailroom",
+    name: "Mailroom",
+    blurb: "Turn a spreadsheet of addresses into a print-ready PDF for A4 address labels, C5 or C4 envelopes, or your own mailer design.",
+    section: "Mailroom",
+    tags: ["Labels", "Envelopes", "Mail merge"],
+    features: [
+      "A4 label sheets (Avery L7160 / J8160, 21 per sheet) or any sheet you describe",
+      "Prints straight onto C5 or C4 envelopes",
+      "Merges names and addresses onto your own PDF or image design",
+      "Spreadsheets and addresses never leave your computer"
+    ],
+    offline: "mailroom.html",
+    wrap: "band"
+  },
+  {
+    repo: "ExpoPreview",
+    name: "Expo Preview",
+    blurb: "Lay out an exhibition stand in 3D from the stock catalogue, apply client artwork, and export a mockup PDF to send.",
+    section: "Exhibitions",
+    tags: ["3D", "Stands", "Mockups"],
+    features: [
+      "Island, peninsula, corner or inline stands with shell-scheme walls",
+      "Pixlip lightboxes, backdrops, pull-ups, counters and drum tables",
+      "Drop an image or PDF onto any surface for the client's artwork",
+      "Exports a PDF with every view, a dimensioned floor plan and an artwork checklist"
+    ],
+    wip: true,
+    wrap: "wave"
+  }
+];
+
+// Desktop downloads:
+// Installers are published as GitHub Releases on one public repo (DOWNLOADS_REPO).
+// Each tool's releases are tagged "<id>-v<version>", e.g. "kongcut-v1.4.0".
+// Each release carries a Windows file (.exe/.msi/.zip) and Mac files named
+// "...-mac-apple-silicon..." and "...-mac-intel..." (.dmg or .zip).
+const DOWNLOADS_REPO = "downloads";
+const DOWNLOADS = [
+  {
+    id: "kongcut",
+    name: "KongCut",
+    source: "KongCut",
+    blurb: "Lay out tagged PDFs for the Kongsberg table. Get a matched print PDF and i-script cut file, coordinate-locked.",
+    mac: "untested",
+    shot: "shots/kongcut.png",
+    tags: ["Cutting", "Kongsberg"],
+    features: [
+      "Lays out tagged PDFs on the sheet for the Kongsberg table",
+      "Writes a matched print PDF and i-script cut file together",
+      "Print and cut coordinates are locked to each other"
+    ],
+    wip: true,
+    wrap: "check"
+  },
+  {
+    id: "prepress-check",
+    name: "Prepress Check",
+    source: "Pre-Press-QuickCheck",
+    blurb: "Preflight a PDF from the right-click menu. A popup flags missing bleed, spot colours, RGB, low-res images and unembedded fonts.",
+    mac: "untested",
+    shot: "shots/prepress-check.png",
+    tags: ["PDF", "Preflight"],
+    features: [
+      "Right-click any PDF, then Prepress Check (on a Mac, drop it on the app)",
+      "Flags missing trim/bleed, spot colours, RGB and overprint",
+      "Low-res image check (300/150 ppi) and unembedded fonts",
+      "Results in a popup in well under a second; no Python needed"
+    ],
+    wrap: "dots"
+  }
+];

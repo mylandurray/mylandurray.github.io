@@ -4,9 +4,13 @@ Guidance for Claude Code in this repo. README.md covers the page itself.
 
 ## What this is
 
-The source of `mylandurray.github.io`: one self-contained `index.html`, no build
-step. Push to `main` and GitHub Pages republishes (a minute or two).
+The source of `mylandurray.github.io`: static HTML/JS with no build step. Push to
+`main` and GitHub Pages republishes (a minute or two).
 Preview locally with the `home` entry in `.claude/launch.json`.
+
+- `tools.js` holds the shared `OWNER`, `DOWNLOADS_REPO`, `APPS`, and `DOWNLOADS` arrays.
+- `index.html` is the conventional dashboard homepage.
+- `stockroom.html` preserves the original 3D stock room layout (also reads `tools.js`).
 
 ## Desktop downloads
 

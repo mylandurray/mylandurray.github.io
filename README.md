@@ -2,13 +2,10 @@
 
 The homepage for my print-production tools: <https://mylandurray.github.io/>.
 
-It's one self-contained `index.html` (no build step). Web apps are listed in the
-`APPS` array and desktop downloads in `DOWNLOADS`; each app is served from its own
-repo's Pages site at `/<repo>/`. Desktop installers are read from GitHub Releases on
-the public `downloads` repo, and show "Not published yet" until a release exists.
+There's no build step — plain static HTML and JS:
 
-The stock room is drawn in CSS 3D at a 3/4 angle (flat front view on phones). Every
-surface wears a tiny texture that the script paints at load and dithers to a fixed
-20-colour palette (`paintTextures()` in `index.html`); the light switch repaints them.
+- `tools.js` — shared catalog of web apps (`APPS`) and desktop downloads (`DOWNLOADS`). Each web app is served from its own repo's Pages site at `/<repo>/`, and desktop installers are read from GitHub Releases on the public `downloads` repo (showing "Not published yet" until a release exists).
+- `index.html` — conventional dashboard view with search, category filters, direct launch/download actions, and detail/preview modals.
+- `stockroom.html` — the original 3D stock-room layout (CSS 3D at a 3/4 angle, dithered 20-colour palette textures painted by `paintTextures()`), linked from the dashboard.
 
 Push to `main` and GitHub Pages republishes the site.
