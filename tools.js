@@ -83,7 +83,6 @@ const APPS = [
       "Drop an image or PDF onto any surface for the client's artwork",
       "Exports a PDF with every view, a dimensioned floor plan and an artwork checklist"
     ],
-    wip: true,
     wrap: "wave"
   }
 ];

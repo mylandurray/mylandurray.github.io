@@ -445,6 +445,7 @@
     letter-spacing: .03em;
     text-transform: uppercase;
   }
+  .badge-wip[hidden] { display: none; }
 
   .card-title {
     margin: 0 0 6px;
@@ -955,11 +956,15 @@ let activeCat = "all";
 let query = "";
 
 function ago(iso) {
-  const days = Math.floor((Date.now() - new Date(iso)) / 864e5);
-  if (days < 1) return "today";
-  if (days < 2) return "yesterday";
+  const d = new Date(iso);
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const startOfDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const days = Math.round((startOfToday - startOfDate) / 864e5);
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
   if (days < 30) return `${days}d ago`;
-  return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 }
 const mb = n => n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
 
@@ -1065,19 +1070,42 @@ function render() {
   fillReleases();
 }
 
-// GitHub repo last-updated dates (cached 1h in localStorage)
+// GitHub repo last-updated dates (1 API call, cached 5m in localStorage)
 const dates = {};
 async function loadDates() {
   let cache = null;
-  try { cache = JSON.parse(localStorage.getItem("ghDates") || "null"); } catch {}
-  if (cache && Date.now() - cache.t < 3600e3) { Object.assign(dates, cache.d); return fillDates(); }
-  await Promise.all(APPS.map(async a => {
-    try {
-      const r = await fetch(`https://api.github.com/repos/${OWNER}/${a.repo}`);
-      if (r.ok) dates[a.repo] = (await r.json()).pushed_at;
-    } catch {}
-  }));
-  try { localStorage.setItem("ghDates", JSON.stringify({ t: Date.now(), d: dates })); } catch {}
+  try { cache = JSON.parse(localStorage.getItem("ghDates2") || "null"); } catch {}
+  if (cache && cache.d) {
+    Object.assign(dates, cache.d);
+    fillDates();
+    const allCached = APPS.every(a => cache.d[a.repo]);
+    if (allCached && Date.now() - cache.t < 300e3) return;
+  }
+  let ok = false;
+  try {
+    const r = await fetch(`https://api.github.com/users/${OWNER}/repos?sort=pushed&per_page=100`);
+    if (r.ok) {
+      const byName = new Map((await r.json()).map(repo => [repo.name.toLowerCase(), repo.pushed_at]));
+      APPS.forEach(a => {
+        const pushed = byName.get(a.repo.toLowerCase());
+        if (pushed) dates[a.repo] = pushed;
+      });
+      ok = true;
+    }
+  } catch {}
+  const missing = APPS.filter(a => !dates[a.repo]);
+  if (missing.length) {
+    await Promise.all(missing.map(async a => {
+      try {
+        const r = await fetch(`https://api.github.com/repos/${OWNER}/${a.repo}`);
+        if (r.ok) {
+          dates[a.repo] = (await r.json()).pushed_at;
+          ok = true;
+        }
+      } catch {}
+    }));
+  }
+  if (ok) try { localStorage.setItem("ghDates2", JSON.stringify({ t: Date.now(), d: dates })); } catch {}
   fillDates();
 }
 function fillDates() {
@@ -1099,8 +1127,8 @@ async function loadReleases() {
     releases = r.ok ? (await r.json()).filter(x => !x.draft && !x.prerelease).map(x => ({
       tag: x.tag_name, url: x.html_url, date: x.published_at,
       assets: x.assets.map(a => ({ name: a.name, url: a.browser_download_url, size: a.size }))
-    })) : null;
-  } catch { releases = null; }
+    })).sort((a, b) => new Date(b.date) - new Date(a.date)) : (cache ? cache.r : null);
+  } catch { releases = cache ? cache.r : null; }
   if (releases) try { localStorage.setItem("ghReleases2", JSON.stringify({ t: Date.now(), r: releases })); } catch {}
   fillReleases();
 }
