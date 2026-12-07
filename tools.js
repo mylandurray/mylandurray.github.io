@@ -13,6 +13,21 @@
 const OWNER = "mylandurray";
 const APPS = [
   {
+    repo: "PrintEstimator",
+    name: "Print Price Estimator",
+    blurb: "Ballpark prices for flyers, posters, business cards, greeting cards, booklets and documents, with price breaks. For the sales team.",
+    section: "Sales",
+    tags: ["Pricing", "Estimates"],
+    features: [
+      "Six common digital print products, from flyers to bound booklets",
+      "Price breaks across typical quantities, ex VAT",
+      "Paper list kept in step with the MIS stock list",
+      "Copy a summary straight into an email; estimates, not quotes"
+    ],
+    wip: true,
+    wrap: "gloss"
+  },
+  {
     repo: "bleedline",
     name: "Bleedline",
     blurb: "Add mirrored or stretched bleed and trim marks to finished-size artwork. Drop in a PDF, JPG or PNG, get a print-ready PDF back.",
