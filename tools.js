@@ -13,6 +13,20 @@
 const OWNER = "mylandurray";
 const APPS = [
   {
+    repo: "browser-vdp",
+    name: "PressFlow VDP",
+    blurb: "Variable data printing in the browser. Merge spreadsheets, sequential numbers, QR codes and Code 128 barcodes onto press-ready PDFs in true CMYK.",
+    section: "Prepress",
+    tags: ["VDP", "CMYK", "Numbering"],
+    features: [
+      "Non-destructive PDF overlay: original vectors, fonts, CMYK profiles and TrimBox/BleedBox stay untouched",
+      "Import CSV/XLSX spreadsheets or run standalone multi-counter sequential numbering",
+      "Visual mm editor with blank-line suppression, custom TTF/OTF fonts, longest-value overflow check and JSON presets",
+      "Single-up or N-Up Cut & Stack imposition with crop marks and chunked batch export"
+    ],
+    wrap: "dots"
+  },
+  {
     repo: "PrintEstimator",
     name: "Print Price Estimator",
     blurb: "Ballpark prices for flyers, posters, business cards, greeting cards, booklets and documents, with price breaks. For the sales team.",
