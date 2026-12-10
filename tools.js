@@ -42,6 +42,21 @@ const APPS = [
     wrap: "stripe"
   },
   {
+    repo: "Sales-QuickCheck",
+    name: "Sales QuickCheck",
+    blurb: "Check customer artwork before quoting or booking in: finished size, bleed, resolution, RGB/CMYK, spot colours, fonts and safe zone — with one-click bleed fix.",
+    section: "Sales",
+    tags: ["PDF", "Preflight", "Bleed", "Offline"],
+    features: [
+      "Finished size, trim/bleed warnings and optional one-click Add Bleed fix",
+      "Effective image resolution (ppi) and safe-zone checks, clickable on preview",
+      "CMYK/RGB detection, Pantone & finishing spot swatches, and unembedded font checks",
+      "Trimmed & booklet spread previews plus a copyable summary; files never leave your machine"
+    ],
+    offline: "QuickCheck.html",
+    wrap: "check"
+  },
+  {
     repo: "FollowTheSheet",
     name: "How It's Done",
     blurb: "Follow one sheet through a production digital press, from feeder to finished stack.",
